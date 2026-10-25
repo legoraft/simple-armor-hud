@@ -82,7 +82,7 @@ public class armorPlacement {
         if ( minecraft.player.isCreative() ) {
             armorAdjustment = 16 + healthDisplacement;
         } else if ( config.DISABLE_ARMOR_BAR ) {
-            armorAdjustment = 10;
+            armorAdjustment = 10 - healthDisplacement;
         }
 
         return armorAdjustment;
