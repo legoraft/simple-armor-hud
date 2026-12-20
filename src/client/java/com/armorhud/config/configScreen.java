@@ -1,76 +1,52 @@
 package com.armorhud.config;
 
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.option.GameOptionsScreen;
-import net.minecraft.client.gui.widget.*;
-import net.minecraft.text.Text;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.OptionInstance;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.options.OptionsSubScreen;
+import net.minecraft.network.chat.Component;
 
-public class configScreen extends GameOptionsScreen {
+public class configScreen extends OptionsSubScreen {
     public Screen parent;
 
     public configScreen(Screen parent) {
-        super(parent, null, Text.translatable("config.title"));
-
+        super(parent, Minecraft.getInstance().options, Component.translatable("config.title"));
         this.parent = parent;
-    }
-
-    public CyclingButtonWidget doubleHotbarToggle;
-    public CyclingButtonWidget betterMountHudToggle;
-    public CyclingButtonWidget armorHudToggle;
-    public CyclingButtonWidget rightToLeftToggle;
-    public CyclingButtonWidget disableArmorBar;
-
-    public ButtonWidget doneButton;
-
-    @Override
-    protected void init() {
-        doubleHotbarToggle = CyclingButtonWidget.onOffBuilder(config.DOUBLE_HOTBAR)
-                .build(Text.translatable("config.doublehotbar"), ((button, value) -> config.DOUBLE_HOTBAR = !config.DOUBLE_HOTBAR));
-
-        betterMountHudToggle = CyclingButtonWidget.onOffBuilder(config.BETTER_MOUNT_HUD)
-                .build(Text.translatable("config.bettermounthud"), (button, value) -> config.BETTER_MOUNT_HUD = !config.BETTER_MOUNT_HUD);
-
-        armorHudToggle = CyclingButtonWidget.onOffBuilder(config.ARMOR_HUD)
-                .build(Text.translatable("config.armorvisible"), (button, value) -> config.ARMOR_HUD = !config.ARMOR_HUD);
-
-        rightToLeftToggle = CyclingButtonWidget.onOffBuilder(config.RTL)
-                .build(Text.translatable("config.righttoleft"), (button, value) -> config.RTL = !config.RTL);
-
-        disableArmorBar = CyclingButtonWidget.onOffBuilder(config.DISABLE_ARMOR_BAR)
-                .build(Text.translatable("config.disablearmorbar"), ((button, value) -> config.DISABLE_ARMOR_BAR = !config.DISABLE_ARMOR_BAR));
-
-        OptionListWidget optionListWidget = this.addDrawableChild(new OptionListWidget(this.client, this.width, this));
-
-        optionListWidget.addWidgetEntry(doubleHotbarToggle, betterMountHudToggle);
-        optionListWidget.addWidgetEntry(armorHudToggle, rightToLeftToggle);
-        optionListWidget.addWidgetEntry(disableArmorBar, null);
-
-        doneButton = ButtonWidget
-                .builder(Text.translatable("config.done"), button -> close())
-                .dimensions(width / 2 - 100, height - 25, 200, 20)
-                .build();
-
-        addDrawableChild(doneButton);
-    }
-
-    @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        super.render(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithShadow(textRenderer, super.title, width / 2, 12, 0xffffff);
     }
 
     @Override
     protected void addOptions() {
-        super.init();
+        assert this.list != null;
+
+        OptionInstance<config.Position> armorPositionOptions = new OptionInstance<>(
+                "config.armorposition",
+                OptionInstance.noTooltip(),
+                (component, value) -> value.getDisplayName(),
+                new OptionInstance.Enum<>(java.util.List.of(config.Position.values()), null),
+                config.position,
+                value -> config.position = value
+        );
+
+        this.list.addSmall(
+                OptionInstance.createBoolean("config.armorvisible", config.ARMOR_HUD, v -> config.ARMOR_HUD = v),
+                OptionInstance.createBoolean("config.disablearmorbar", config.DISABLE_ARMOR_BAR, v -> config.DISABLE_ARMOR_BAR = v)
+        );
+
+        this.list.addSmall(
+                armorPositionOptions,
+                OptionInstance.createBoolean("config.righttoleft", config.RTL, v -> config.RTL = v),
+                OptionInstance.createBoolean("config.trimemptyslots", config.TRIM_EMPTY_SLOTS, v -> config.TRIM_EMPTY_SLOTS = v)
+        );
+
+        this.list.addSmall(
+                OptionInstance.createBoolean("config.doublehotbar", config.DOUBLE_HOTBAR, v -> config.DOUBLE_HOTBAR = v),
+                OptionInstance.createBoolean("config.bettermounthud", config.BETTER_MOUNT_HUD, v -> config.BETTER_MOUNT_HUD = v)
+        );
     }
 
     @Override
-    public void close() {
-        assert this.client != null;
-
+    public void onClose() {
         config.save();
-        this.client.setScreen(this.parent);
+        this.minecraft.setScreen(parent);
     }
-
 }

@@ -2,6 +2,7 @@ package com.armorhud.config;
 
 import com.armorhud.armorHud;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.chat.Component;
 import org.apache.logging.log4j.LogManager;
 
 import java.io.IOException;
@@ -14,25 +15,47 @@ public class config {
     public static boolean BETTER_MOUNT_HUD = false;
     public static boolean DOUBLE_HOTBAR = false;
     public static boolean ARMOR_HUD = true;
-    public static boolean RTL = false;
     public static boolean DISABLE_ARMOR_BAR = false;
+    public static Position position = Position.FOODBAR;
+    public static boolean RTL = false;
+    public static boolean TRIM_EMPTY_SLOTS = false;
 
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("armorhud.properties");
 
+    public enum Position {
+        FOODBAR("config.armorposition.foodbar"),
+        HEALTHBAR("config.armorposition.healthbar"),
+        HOTBAR_LEFT("config.armorposition.hotbar_left"),
+        HOTBAR_RIGHT("config.armorposition.hotbar_right");
+
+        private final String key;
+        Position(String key) {
+            this.key = key;
+        }
+
+        public Component getDisplayName() {
+            return Component.translatable(this.key);
+        }
+    }
+
     public static void write(Properties properties) {
+        properties.setProperty("armor_hud", Boolean.toString(ARMOR_HUD));
+        properties.setProperty("disable_armor_bar", Boolean.toString(DISABLE_ARMOR_BAR));
+        properties.setProperty("position", position.name());
+        properties.setProperty("trim_empty_slots", Boolean.toString(DISABLE_ARMOR_BAR));
+        properties.setProperty("right_to_left", Boolean.toString(RTL));
         properties.setProperty("better_mount_hud", Boolean.toString(BETTER_MOUNT_HUD));
         properties.setProperty("double_hotbar", Boolean.toString(DOUBLE_HOTBAR));
-        properties.setProperty("armor_hud", Boolean.toString(ARMOR_HUD));
-        properties.setProperty("right_to_left", Boolean.toString(RTL));
-        properties.setProperty("disable_armor_bar", Boolean.toString(DISABLE_ARMOR_BAR));
     }
 
     public void read(Properties properties) {
-        BETTER_MOUNT_HUD =  Boolean.parseBoolean(properties.getProperty("better_mount_hud"));
-        DOUBLE_HOTBAR =  Boolean.parseBoolean(properties.getProperty("double_hotbar"));
-        ARMOR_HUD = Boolean.parseBoolean(properties.getProperty("armor_hud"));
-        RTL = Boolean.parseBoolean(properties.getProperty("right_to_left"));
-        DISABLE_ARMOR_BAR = Boolean.parseBoolean(properties.getProperty("disable_armor_bar"));
+        ARMOR_HUD = Boolean.parseBoolean(properties.getProperty("armor_hud", "true"));
+        DISABLE_ARMOR_BAR = Boolean.parseBoolean(properties.getProperty("disable_armor_bar", "false"));
+        position = Position.valueOf(properties.getProperty("position", "FOODBAR"));
+        RTL = Boolean.parseBoolean(properties.getProperty("right_to_left", "false"));
+        TRIM_EMPTY_SLOTS = Boolean.parseBoolean(properties.getProperty("trim_empty_slots", "false"));
+        BETTER_MOUNT_HUD =  Boolean.parseBoolean(properties.getProperty("better_mount_hud", "false"));
+        DOUBLE_HOTBAR =  Boolean.parseBoolean(properties.getProperty("double_hotbar", "false"));
     }
 
     public static void save() {
