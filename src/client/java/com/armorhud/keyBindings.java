@@ -1,21 +1,19 @@
 package com.armorhud;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.InputUtil;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.client.KeyMapping;
 
 public class keyBindings {
 
-    public static KeyBinding armorHudToggle;
+    public static KeyMapping armorHudToggle;
 
     public static void registerKeys() {
-        armorHudToggle = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+        armorHudToggle = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.armorhud.armorvisible",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_DONT_CARE,
+                InputConstants.UNKNOWN.getValue(),
                 "category.armorhud.toggles"
-                ));
+        ));
     }
 
 }

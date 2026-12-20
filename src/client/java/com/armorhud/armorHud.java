@@ -21,6 +21,7 @@ public class armorHud implements ClientModInitializer {
     public void onInitializeClient() {
         LOGGER.info("Simple Armor Hud loaded!");
         armorAccessor = new VanillaArmorAccessor();
+
         CONFIG.load();
         armorHudRegistries.registerArmorHud();
         handleKeys();
@@ -30,7 +31,7 @@ public class armorHud implements ClientModInitializer {
 
     public void handleKeys() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (keyBindings.armorHudToggle.wasPressed()) {
+            if (keyBindings.armorHudToggle.consumeClick()) {
                 config.ARMOR_HUD = !config.ARMOR_HUD;
             }
         });
