@@ -16,10 +16,6 @@ public class modDetect {
             config.DOUBLE_HOTBAR = true;
             armorHud.LOGGER.info("Double hotbar found!");
         }
-        if (FabricLoader.getInstance().isModLoaded("trinkets")) {
-            armorHud.setArmorAccessor(new TrinketsArmorAccessor(armorHud.getArmorAccessor()));
-            armorHud.LOGGER.info("Trinkets found!");
-        }
 
         config.save();
     }
