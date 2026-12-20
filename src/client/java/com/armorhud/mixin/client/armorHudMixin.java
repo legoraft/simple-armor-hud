@@ -5,7 +5,6 @@ import com.armorhud.config.config;
 import com.armorhud.hud.armorPlacement;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +21,7 @@ public abstract class armorHudMixin {
 	@Unique boolean initialized;
 
 	@Inject(at = @At("TAIL"), method = "extractItemHotbar")
-	private void renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void renderHud(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if( !config.ARMOR_HUD ) { return; }
 
 		assert minecraft.player != null;

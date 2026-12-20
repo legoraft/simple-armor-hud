@@ -52,7 +52,7 @@ dependencies {
 	api "com.terraformersmc:modmenu:${project.modmenu_version}"
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	// Accessories mod
 //	implementation("io.wispforest:accessories-fabric:${project.accessories_version}")
