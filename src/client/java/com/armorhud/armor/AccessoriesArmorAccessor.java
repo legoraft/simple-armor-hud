@@ -1,6 +1,7 @@
 package com.armorhud.armor;
 
 import com.armorhud.armorHud;
+import com.armorhud.config.config;
 import io.wispforest.accessories.api.AccessoriesCapability;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +20,7 @@ public class AccessoriesArmorAccessor implements ArmorAccessor {
         List<ItemStack> accessoriesList = new ArrayList<>();
         AccessoriesCapability capability = AccessoriesCapability.get(player);
 
-        if ( capability == null ) { return accessoriesList; }
+        if ( capability == null || !config.ACCESSORIES ) { return accessoriesList; }
 
         capability.getAllEquipped().forEach(entry ->
                 accessoriesList.add(entry.stack()));

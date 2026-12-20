@@ -19,6 +19,7 @@ public class config {
     public static Position position = Position.FOODBAR;
     public static boolean RTL = false;
     public static boolean TRIM_EMPTY_SLOTS = false;
+    public static boolean ACCESSORIES = false;
 
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("armorhud.properties");
 
@@ -46,6 +47,7 @@ public class config {
         properties.setProperty("right_to_left", Boolean.toString(RTL));
         properties.setProperty("better_mount_hud", Boolean.toString(BETTER_MOUNT_HUD));
         properties.setProperty("double_hotbar", Boolean.toString(DOUBLE_HOTBAR));
+        properties.setProperty("accessories", Boolean.toString(ACCESSORIES));
     }
 
     public void read(Properties properties) {
@@ -54,8 +56,9 @@ public class config {
         position = Position.valueOf(properties.getProperty("position", "FOODBAR"));
         RTL = Boolean.parseBoolean(properties.getProperty("right_to_left", "false"));
         TRIM_EMPTY_SLOTS = Boolean.parseBoolean(properties.getProperty("trim_empty_slots", "false"));
-        BETTER_MOUNT_HUD =  Boolean.parseBoolean(properties.getProperty("better_mount_hud", "false"));
-        DOUBLE_HOTBAR =  Boolean.parseBoolean(properties.getProperty("double_hotbar", "false"));
+        BETTER_MOUNT_HUD = Boolean.parseBoolean(properties.getProperty("better_mount_hud", "false"));
+        DOUBLE_HOTBAR = Boolean.parseBoolean(properties.getProperty("double_hotbar", "false"));
+        ACCESSORIES = Boolean.parseBoolean(properties.getProperty("accessories", "false"));
     }
 
     public static void save() {

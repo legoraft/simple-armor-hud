@@ -7,6 +7,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.network.chat.Component;
 
+import javax.swing.text.html.Option;
+
 public class configScreen extends OptionsSubScreen {
     public Screen parent;
 
@@ -64,6 +66,7 @@ public class configScreen extends OptionsSubScreen {
                 null
         );
         this.list.addSmall(
+                OptionInstance.createBoolean("config.accessories", config.ACCESSORIES, v -> config.ACCESSORIES = v),
                 OptionInstance.createBoolean("config.doublehotbar", config.DOUBLE_HOTBAR, v -> config.DOUBLE_HOTBAR = v),
                 OptionInstance.createBoolean("config.bettermounthud", config.BETTER_MOUNT_HUD, v -> config.BETTER_MOUNT_HUD = v)
         );
