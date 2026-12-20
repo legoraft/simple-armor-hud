@@ -47,6 +47,8 @@ public class armorPlacement {
 
         if ( config.position == config.Position.HEALTHBAR ) {
             armorHeight += healthBarPosition(minecraft);
+        } else if (config.position == config.Position.HOTBAR_LEFT || config.position == config.Position.HOTBAR_RIGHT) {
+            return armorHeight;
         } else {
             armorHeight += adjustment(minecraft);
         }
