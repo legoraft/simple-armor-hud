@@ -1,6 +1,5 @@
 package com.armorhud.util;
 
-import com.armorhud.armor.TrinketsArmorAccessor;
 import com.armorhud.armorHud;
 import com.armorhud.config.config;
 import net.fabricmc.loader.api.FabricLoader;
