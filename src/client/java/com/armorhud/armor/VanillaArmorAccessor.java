@@ -17,10 +17,8 @@ public class VanillaArmorAccessor implements ArmorAccessor {
     public List<ItemStack> getArmorPieces(LocalPlayer player) {
         List<ItemStack> armorList = new ArrayList<>();
 
-        for ( EquipmentSlot slot : EquipmentSlot.values() ) {
-            if ( slot.isArmor() ) {
-                armorList.add(player.getItemBySlot(slot));
-            }
+        for ( ItemStack stack : player.getArmorSlots() ) {
+            armorList.add(stack);
         }
 
         return armorList;

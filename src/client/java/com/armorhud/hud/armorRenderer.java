@@ -41,7 +41,6 @@ public class armorRenderer {
                 x -= (float) (( (float) armorWidth / 2 ) + 0.5);
             }
 
-            x += armorWidth;
             armorPieces = armorPieces.reversed();
 
             for ( ItemStack armor : armorPieces ) {
