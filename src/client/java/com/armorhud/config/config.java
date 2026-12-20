@@ -3,7 +3,6 @@ package com.armorhud.config;
 import com.armorhud.armorHud;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
-import org.apache.logging.log4j.LogManager;
 
 import java.io.IOException;
 import java.nio.file.Files;

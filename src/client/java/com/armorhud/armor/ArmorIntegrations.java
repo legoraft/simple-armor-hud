@@ -1,6 +1,5 @@
 package com.armorhud.armor;
 
-import com.armorhud.config.config;
 import net.fabricmc.loader.api.FabricLoader;
 
 public class ArmorIntegrations {

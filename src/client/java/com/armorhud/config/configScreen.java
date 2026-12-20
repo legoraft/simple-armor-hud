@@ -7,8 +7,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.network.chat.Component;
 
-import javax.swing.text.html.Option;
-
 public class configScreen extends OptionsSubScreen {
     public Screen parent;
 
