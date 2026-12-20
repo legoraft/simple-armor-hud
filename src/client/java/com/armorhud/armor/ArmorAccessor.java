@@ -1,14 +1,16 @@
 package com.armorhud.armor;
 
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
 
 public interface ArmorAccessor {
 
-    default void initialize(ClientPlayerEntity player) {
+    default void initialize(LocalPlayer player) { }
+    default String getName() {
+        return this.getClass().getSimpleName();
     }
 
-    ItemStack getArmorPiece(ClientPlayerEntity player, int slotIndex);
-
-    int getPieces(ClientPlayerEntity player);
+    List<ItemStack> getArmorPieces(LocalPlayer player);
 }
