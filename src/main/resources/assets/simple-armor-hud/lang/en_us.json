@@ -1,13 +1,26 @@
 {
   "key.armorhud.armorvisible": "Toggle armor hud on/off",
-  "category.armorhud.toggles": "Simple armor hud",
+  "key.category.simple-armor-hud.armorhud.toggles": "Simple armor hud",
 
   "config.doublehotbar": "Double Hotbar",
   "config.bettermounthud": "Better Mount Hud",
+
   "config.armorvisible": "Armor visible",
-  "config.righttoleft": "Right to left display",
   "config.disablearmorbar": "Disable armor bar",
 
-  "config.title": "Armor hud config screen",
+  "config.righttoleft": "Right to left display",
+  "config.trimemptyslots": "Trim Empty Slots",
+
+  "config.armorposition": "Position",
+  "config.armorposition.foodbar": "Above Foodbar",
+  "config.armorposition.healthbar": "Above Healthbar",
+  "config.armorposition.hotbar_left": "Left of Hotbar",
+  "config.armorposition.hotbar_right": "Right of Hotbar",
+
+  "config.header.general": "General",
+  "config.header.compatibility": "Compatibility",
+  "config.header.display": "Display",
+
+  "config.title": "Simple armor hud config screen",
   "config.done": "Done"
 }
