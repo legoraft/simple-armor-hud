@@ -15,7 +15,7 @@ public abstract class inGameHudMixin {
 
     @Inject(method = "renderArmor", at=@At("HEAD"), cancellable = true)
     private static void checkArmor(GuiGraphics graphics, Player player, int i, int j, int k, int l, CallbackInfo ci) {
-        if (config.DISABLE_ARMOR_BAR) {
+        if (config.DISABLE_ARMOR_BAR.get()) {
             ci.cancel();
         }
     }

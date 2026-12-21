@@ -13,27 +13,75 @@ import java.util.Properties;
 
 public class config {
 
-    public static boolean BETTER_MOUNT_HUD = false;
-    public static boolean DOUBLE_HOTBAR = false;
     public static final configEntry<Boolean> ARMOR_HUD =
             new configEntry<>("armor_hud", false,
-            Boolean::parseBoolean, Objects::toString);
-    public static boolean DISABLE_ARMOR_BAR = false;
-    public static Position position = Position.FOODBAR;
-    public static boolean RTL = false;
-    public static boolean TRIM_EMPTY_SLOTS = false;
-    public static boolean ACCESSORIES = false;
-    public static boolean ACCESSORIES_ARROW = false;
-    public static boolean ACCESSORIES_CAPE = false;
-    public static boolean ACCESSORIES_BACK = false;
-    public static boolean ACCESSORIES_WRIST = false;
-    public static boolean ACCESSORIES_BELT = false;
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Boolean> DISABLE_ARMOR_BAR =
+            new configEntry<>("disable_armor_bar", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Position> POSITION =
+            new configEntry<>("position", Position.FOODBAR,
+                    Position::valueOf, Enum::name);
+
+    public static final configEntry<Boolean> TRIM_EMPTY_SLOTS =
+            new configEntry<>("trim_empty_slots", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Boolean> RTL =
+            new configEntry<>("right_to_left", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Boolean> ACCESSORIES =
+            new configEntry<>("accessories", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Boolean> DOUBLE_HOTBAR =
+            new configEntry<>("double_hotbar", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Boolean> BETTER_MOUNT_HUD =
+            new configEntry<>("better_mount_hud", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Boolean> ACCESSORIES_ARROW =
+            new configEntry<>("accessories_arrow", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Boolean> ACCESSORIES_CAPE =
+            new configEntry<>("accessories_cape", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Boolean> ACCESSORIES_BACK =
+            new configEntry<>("accessories_back", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Boolean> ACCESSORIES_WRIST =
+            new configEntry<>("accessories_wrist", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    public static final configEntry<Boolean> ACCESSORIES_BELT =
+            new configEntry<>("accessories_belt", false,
+                    Boolean::parseBoolean, Objects::toString);
+
     public static final configEntry<Boolean> ACCESSORIES_CHARM =
             new configEntry<>("accessories_charm", false,
                     Boolean::parseBoolean, Objects::toString);
 
     private static final List<ConfigValue> CONFIG_OPTIONS = List.of(
             ARMOR_HUD,
+            DISABLE_ARMOR_BAR,
+            RTL,
+            TRIM_EMPTY_SLOTS,
+            ACCESSORIES,
+            DOUBLE_HOTBAR,
+            BETTER_MOUNT_HUD,
+            ACCESSORIES_ARROW,
+            ACCESSORIES_CAPE,
+            ACCESSORIES_BACK,
+            ACCESSORIES_WRIST,
+            ACCESSORIES_BELT,
             ACCESSORIES_CHARM
     );
 
@@ -59,22 +107,6 @@ public class config {
         for ( ConfigValue option : CONFIG_OPTIONS ) {
             properties.setProperty(option.getKey(), option.serialize());
         }
-
-        properties.setProperty("disable_armor_bar", Boolean.toString(DISABLE_ARMOR_BAR));
-
-        properties.setProperty("position", position.name());
-        properties.setProperty("trim_empty_slots", Boolean.toString(DISABLE_ARMOR_BAR));
-        properties.setProperty("right_to_left", Boolean.toString(RTL));
-
-        properties.setProperty("better_mount_hud", Boolean.toString(BETTER_MOUNT_HUD));
-        properties.setProperty("double_hotbar", Boolean.toString(DOUBLE_HOTBAR));
-        properties.setProperty("accessories", Boolean.toString(ACCESSORIES));
-
-        properties.setProperty("accessories_arrow", Boolean.toString(ACCESSORIES_ARROW));
-        properties.setProperty("accessories_cape", Boolean.toString(ACCESSORIES_CAPE));
-        properties.setProperty("accessories_back", Boolean.toString(ACCESSORIES_BACK));
-        properties.setProperty("accessories_wrist", Boolean.toString(ACCESSORIES_WRIST));
-        properties.setProperty("accessories_belt", Boolean.toString(ACCESSORIES_BELT));
     }
 
     public void read(Properties properties) {
@@ -83,22 +115,6 @@ public class config {
                     properties.getProperty(option.getKey(), option.getDefaultSerialized())
             );
         }
-
-        DISABLE_ARMOR_BAR = Boolean.parseBoolean(properties.getProperty("disable_armor_bar", "false"));
-
-        position = Position.valueOf(properties.getProperty("position", "FOODBAR"));
-        RTL = Boolean.parseBoolean(properties.getProperty("right_to_left", "false"));
-        TRIM_EMPTY_SLOTS = Boolean.parseBoolean(properties.getProperty("trim_empty_slots", "false"));
-
-        BETTER_MOUNT_HUD = Boolean.parseBoolean(properties.getProperty("better_mount_hud", "false"));
-        DOUBLE_HOTBAR = Boolean.parseBoolean(properties.getProperty("double_hotbar", "false"));
-        ACCESSORIES = Boolean.parseBoolean(properties.getProperty("accessories", "false"));
-
-        ACCESSORIES_ARROW = Boolean.parseBoolean(properties.getProperty("accessories_arrow", "false"));
-        ACCESSORIES_CAPE = Boolean.parseBoolean(properties.getProperty("accessories_cape", "false"));
-        ACCESSORIES_BACK = Boolean.parseBoolean(properties.getProperty("accessories_back", "false"));
-        ACCESSORIES_WRIST = Boolean.parseBoolean(properties.getProperty("accessories_wrist", "false"));
-        ACCESSORIES_BELT = Boolean.parseBoolean(properties.getProperty("accessories_belt", "false"));
     }
 
     public static void save() {

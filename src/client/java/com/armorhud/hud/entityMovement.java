@@ -9,13 +9,13 @@ public class entityMovement {
         if ( !minecraft.player.getVehicle().isAlive() ) { return armorAdjustment; }
 
         if ( vehicleHealth > 21 ) {
-            if (config.BETTER_MOUNT_HUD && !minecraft.player.isCreative()) {
+            if (config.BETTER_MOUNT_HUD.get() && !minecraft.player.isCreative()) {
                 armorAdjustment = 20;
             } else {
                 armorAdjustment = 10;
             }
         } else {
-            if ( config.BETTER_MOUNT_HUD && !minecraft.player.isCreative() ) {
+            if ( config.BETTER_MOUNT_HUD.get() && !minecraft.player.isCreative() ) {
                 armorAdjustment = 10;
             }
         }

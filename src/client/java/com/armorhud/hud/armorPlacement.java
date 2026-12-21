@@ -17,7 +17,7 @@ public class armorPlacement {
         int armorHeight = 0;
         armorHeight = calculateArmorHeight(graphics, minecraft, armorHeight);
 
-        switch ( config.position.name() ) {
+        switch ( config.POSITION.get().name() ) {
             case "FOODBAR":
                 armorRenderer.renderArmor(graphics, minecraft, armorHeight, FOODBAR_X);
                 break;
@@ -45,9 +45,9 @@ public class armorPlacement {
         int scaledHeight = graphics.guiHeight();
         armorHeight = heightPosition(scaledHeight, armorHeight);
 
-        if ( config.position == config.Position.HEALTHBAR ) {
+        if ( config.POSITION.get() == config.Position.HEALTHBAR ) {
             armorHeight += healthBarPosition(minecraft);
-        } else if (config.position == config.Position.HOTBAR_LEFT || config.position == config.Position.HOTBAR_RIGHT) {
+        } else if (config.POSITION.get() == config.Position.HOTBAR_LEFT || config.POSITION.get() == config.Position.HOTBAR_RIGHT) {
             return armorHeight;
         } else {
             armorHeight += adjustment(minecraft);
@@ -57,14 +57,14 @@ public class armorPlacement {
     }
 
     public static int heightPosition(int scaledHeight, int armorHeight) {
-        if ( config.position != config.Position.FOODBAR && config.position != config.Position.HEALTHBAR ) {
-            switch ( config.position.name() ) {
+        if ( config.POSITION.get() != config.Position.FOODBAR && config.POSITION.get() != config.Position.HEALTHBAR ) {
+            switch ( config.POSITION.get().name() ) {
                 case "HOTBAR_LEFT", "HOTBAR_RIGHT":
                     armorHeight = scaledHeight - 19;
                     break;
             }
         } else {
-            armorHeight = scaledHeight - ( config.DOUBLE_HOTBAR ? 76 : 55 );
+            armorHeight = scaledHeight - ( config.DOUBLE_HOTBAR.get() ? 76 : 55 );
         }
 
         return armorHeight;
@@ -83,7 +83,7 @@ public class armorPlacement {
 
         if ( minecraft.player.isCreative() ) {
             armorAdjustment = 16 + healthDisplacement;
-        } else if ( config.DISABLE_ARMOR_BAR ) {
+        } else if ( config.DISABLE_ARMOR_BAR.get() ) {
             armorAdjustment = 10 - healthDisplacement;
         }
 

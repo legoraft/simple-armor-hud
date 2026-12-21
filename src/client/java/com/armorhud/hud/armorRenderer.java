@@ -23,7 +23,7 @@ public class armorRenderer {
 
 //      If we trim empty slots, check all slots if they're empty
         int emptyArmorSlots = 0;
-        if ( config.TRIM_EMPTY_SLOTS ) {
+        if ( config.TRIM_EMPTY_SLOTS.get() ) {
             for ( ItemStack stack : armorPieces ) {
                 if ( stack.isEmpty() ) {
                     emptyArmorSlots++;
@@ -36,26 +36,26 @@ public class armorRenderer {
         float x = hungerX + hungerWidth - (7 * emptyArmorSlots) + 2 - (armorWidth * 2);
 
 //      Armor x position calculations
-        if (config.RTL) {
-            if ( config.TRIM_EMPTY_SLOTS ) {
+        if (config.RTL.get()) {
+            if ( config.TRIM_EMPTY_SLOTS.get() ) {
                 x -= (float) (( (float) armorWidth / 2 ) + 0.5);
             }
 
             armorPieces = armorPieces.reversed();
 
             for ( ItemStack armor : armorPieces ) {
-                if ( config.TRIM_EMPTY_SLOTS && armor.isEmpty() ) continue;
+                if ( config.TRIM_EMPTY_SLOTS.get() && armor.isEmpty() ) continue;
 
                 x -= armorWidth;
                 renderArmorPiece(graphics, minecraft, minecraft.player, x, armorHeight, armor);
             }
         } else {
-            if ( config.TRIM_EMPTY_SLOTS ) {
+            if ( config.TRIM_EMPTY_SLOTS.get() ) {
                 x += ( (float) hungerWidth / 2 );
             }
 
             for ( ItemStack armor : armorPieces ) {
-                if (config.TRIM_EMPTY_SLOTS && armor.isEmpty()) continue;
+                if (config.TRIM_EMPTY_SLOTS.get() && armor.isEmpty()) continue;
 
                 x -= armorWidth;
                 renderArmorPiece(graphics, minecraft, minecraft.player, x, armorHeight, armor);
