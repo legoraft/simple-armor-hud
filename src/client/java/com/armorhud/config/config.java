@@ -4,7 +4,9 @@ import com.armorhud.armorHud;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
 
+import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -15,59 +17,73 @@ public class config {
 
     public static final configEntry<Boolean> ARMOR_HUD =
             new configEntry<>("armor_hud", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.GENERAL);
 
     public static final configEntry<Boolean> DISABLE_ARMOR_BAR =
             new configEntry<>("disable_armor_bar", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.GENERAL);
 
     public static final configEntry<Position> POSITION =
             new configEntry<>("position", Position.FOODBAR,
-                    Position::valueOf, Position::name);
+                    Position::valueOf, Position::name,
+                    ConfigCategory.DISPLAY);
 
     public static final configEntry<Boolean> TRIM_EMPTY_SLOTS =
             new configEntry<>("trim_empty_slots", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.DISPLAY);
 
     public static final configEntry<Boolean> RTL =
             new configEntry<>("right_to_left", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.DISPLAY);
 
     public static final configEntry<Boolean> ACCESSORIES =
             new configEntry<>("accessories", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.COMPATIBILITY);
 
     public static final configEntry<Boolean> DOUBLE_HOTBAR =
             new configEntry<>("double_hotbar", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.COMPATIBILITY);
 
     public static final configEntry<Boolean> BETTER_MOUNT_HUD =
             new configEntry<>("better_mount_hud", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.COMPATIBILITY);
 
     public static final configEntry<Boolean> ACCESSORIES_ARROW =
             new configEntry<>("accessories_arrow", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
 
     public static final configEntry<Boolean> ACCESSORIES_CAPE =
             new configEntry<>("accessories_cape", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
 
     public static final configEntry<Boolean> ACCESSORIES_BACK =
             new configEntry<>("accessories_back", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
 
     public static final configEntry<Boolean> ACCESSORIES_WRIST =
             new configEntry<>("accessories_wrist", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
 
     public static final configEntry<Boolean> ACCESSORIES_BELT =
             new configEntry<>("accessories_belt", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
 
     public static final configEntry<Boolean> ACCESSORIES_CHARM =
             new configEntry<>("accessories_charm", false,
-                    Boolean::parseBoolean, Objects::toString);
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
 
     private static final List<ConfigValue> CONFIG_OPTIONS = List.of(
             ARMOR_HUD,
@@ -104,12 +120,6 @@ public class config {
         }
     }
 
-    public static void write(Properties properties) {
-        for ( ConfigValue option : CONFIG_OPTIONS ) {
-            properties.setProperty(option.getKey(), option.serialize());
-        }
-    }
-
     public void read(Properties properties) {
         for ( ConfigValue option : CONFIG_OPTIONS ) {
             option.deserialize(
@@ -119,20 +129,27 @@ public class config {
     }
 
     public static void save() {
-        Properties properties = new Properties();
-        write(properties);
+        try ( BufferedWriter writer = Files.newBufferedWriter(CONFIG_PATH) ) {
+            writer.write("# Simple Armor Hud config file");
+            writer.newLine();
+            writer.newLine();
 
-        if (!Files.exists(CONFIG_PATH)) {
-            try {
-                Files.createFile(CONFIG_PATH);
-            } catch (IOException e) {
-                armorHud.LOGGER.error("Failed to create config file");
-            }
-        }
+            configEntry.CONFIG_OPTIONS.forEach(((category, configValues) -> {
+                try {
+                    writer.write("# " + category.getDisplayName());
+                    writer.newLine();
 
-        try {
-            properties.store(Files.newOutputStream(CONFIG_PATH), "Simple Armor Hud config file");
-        } catch (IOException e) {
+                    for ( ConfigValue value : configValues ) {
+                        writer.write(value.getKey() + "=" + value.serialize());
+                        writer.newLine();
+                    }
+
+                    writer.newLine();
+                } catch ( IOException e ) {
+                    throw new UncheckedIOException(e);
+                }
+            }));
+        } catch ( IOException e ) {
             armorHud.LOGGER.error("Failed to write config");
         }
     }
