@@ -7,13 +7,17 @@ import net.minecraft.network.chat.Component;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Objects;
 import java.util.Properties;
 
 public class config {
 
     public static boolean BETTER_MOUNT_HUD = false;
     public static boolean DOUBLE_HOTBAR = false;
-    public static boolean ARMOR_HUD = true;
+    public static final configEntry<Boolean> ARMOR_HUD =
+            new configEntry<>("armor_hud", false,
+            Boolean::parseBoolean, Objects::toString);
     public static boolean DISABLE_ARMOR_BAR = false;
     public static Position position = Position.FOODBAR;
     public static boolean RTL = false;
@@ -24,7 +28,14 @@ public class config {
     public static boolean ACCESSORIES_BACK = false;
     public static boolean ACCESSORIES_WRIST = false;
     public static boolean ACCESSORIES_BELT = false;
-    public static boolean ACCESSORIES_CHARM = false;
+    public static final configEntry<Boolean> ACCESSORIES_CHARM =
+            new configEntry<>("accessories_charm", false,
+                    Boolean::parseBoolean, Objects::toString);
+
+    private static final List<ConfigValue> CONFIG_OPTIONS = List.of(
+            ARMOR_HUD,
+            ACCESSORIES_CHARM
+    );
 
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("armorhud.properties");
 
@@ -45,7 +56,10 @@ public class config {
     }
 
     public static void write(Properties properties) {
-        properties.setProperty("armor_hud", Boolean.toString(ARMOR_HUD));
+        for ( ConfigValue option : CONFIG_OPTIONS ) {
+            properties.setProperty(option.getKey(), option.serialize());
+        }
+
         properties.setProperty("disable_armor_bar", Boolean.toString(DISABLE_ARMOR_BAR));
 
         properties.setProperty("position", position.name());
@@ -61,11 +75,15 @@ public class config {
         properties.setProperty("accessories_back", Boolean.toString(ACCESSORIES_BACK));
         properties.setProperty("accessories_wrist", Boolean.toString(ACCESSORIES_WRIST));
         properties.setProperty("accessories_belt", Boolean.toString(ACCESSORIES_BELT));
-        properties.setProperty("accessories_charm", Boolean.toString(ACCESSORIES_CHARM));
     }
 
     public void read(Properties properties) {
-        ARMOR_HUD = Boolean.parseBoolean(properties.getProperty("armor_hud", "true"));
+        for ( ConfigValue option : CONFIG_OPTIONS ) {
+            option.deserialize(
+                    properties.getProperty(option.getKey(), option.getDefaultSerialized())
+            );
+        }
+
         DISABLE_ARMOR_BAR = Boolean.parseBoolean(properties.getProperty("disable_armor_bar", "false"));
 
         position = Position.valueOf(properties.getProperty("position", "FOODBAR"));
@@ -81,7 +99,6 @@ public class config {
         ACCESSORIES_BACK = Boolean.parseBoolean(properties.getProperty("accessories_back", "false"));
         ACCESSORIES_WRIST = Boolean.parseBoolean(properties.getProperty("accessories_wrist", "false"));
         ACCESSORIES_BELT = Boolean.parseBoolean(properties.getProperty("accessories_belt", "false"));
-        ACCESSORIES_CHARM = Boolean.parseBoolean(properties.getProperty("accessories_charm", "false"));
     }
 
     public static void save() {

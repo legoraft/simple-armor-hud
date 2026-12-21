@@ -23,7 +23,7 @@ public abstract class armorHudMixin {
 
 	@Inject(at = @At("TAIL"), method = "renderItemHotbar")
 	private void renderHud(GuiGraphics graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-		if( !config.ARMOR_HUD ) { return; }
+		if( !config.ARMOR_HUD.get() ) { return; }
 
 		assert minecraft.player != null;
 

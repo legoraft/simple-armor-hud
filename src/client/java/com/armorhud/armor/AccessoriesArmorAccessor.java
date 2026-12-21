@@ -42,7 +42,7 @@ public class AccessoriesArmorAccessor implements ArmorAccessor {
                     if ( config.ACCESSORIES_BELT ) { accessoriesList.add(entry.stack()); }
                     break;
                 case "charm":
-                    if ( config.ACCESSORIES_CHARM ) { accessoriesList.add(entry.stack()); }
+                    if ( config.ACCESSORIES_CHARM.get() ) { accessoriesList.add(entry.stack()); }
                     break;
             }
         });
