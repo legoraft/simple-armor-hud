@@ -20,7 +20,15 @@
   "config.header.general": "General",
   "config.header.compatibility": "Compatibility",
   "config.header.display": "Display",
+  "config.header.accessories": "Accessories",
 
   "config.title": "Simple armor hud config screen",
-  "config.done": "Done"
+  "config.done": "Done",
+  
+  "config.accessories.arrow": "Arrow slot",
+  "config.accessories.cape": "Cape slot",
+  "config.accessories.back": "Back slot",
+  "config.accessories.wrist": "Wrist slot",
+  "config.accessories.belt": "Belt slot",
+  "config.accessories.charm": "Charm slot"
 }
