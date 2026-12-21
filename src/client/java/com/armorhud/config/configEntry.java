@@ -1,7 +1,5 @@
 package com.armorhud.config;
 
-import net.minecraft.network.chat.Component;
-
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -36,8 +34,6 @@ public class configEntry<T> implements ConfigValue {
     public T get() { return value; }
 
     public void set(T value) { this.value = value; }
-
-    public T getDefaultValue() { return defaultValue; }
 
     @Override
     public String serialize() { return serializer.apply(value); }
