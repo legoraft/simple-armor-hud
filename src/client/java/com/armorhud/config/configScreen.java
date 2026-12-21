@@ -68,6 +68,23 @@ public class configScreen extends OptionsSubScreen {
                 OptionInstance.createBoolean("config.doublehotbar", config.DOUBLE_HOTBAR.get(), config.DOUBLE_HOTBAR::set),
                 OptionInstance.createBoolean("config.bettermounthud", config.BETTER_MOUNT_HUD.get(), config.BETTER_MOUNT_HUD::set)
         );
+
+        this.list.addSmall(
+                new StringWidget(
+                        this.list.getRowWidth(), 20,
+                        Component.translatable("config.header.accessories"),
+                        Minecraft.getInstance().font
+                ).alignCenter(),
+                null
+        );
+        this.list.addSmall(
+                OptionInstance.createBoolean("config.accessories.arrow", config.ACCESSORIES_ARROW.get(), config.ACCESSORIES_ARROW::set),
+                OptionInstance.createBoolean("config.accessories.cape", config.ACCESSORIES_CAPE.get(), config.ACCESSORIES_CAPE::set),
+                OptionInstance.createBoolean("config.accessories.back", config.ACCESSORIES_BACK.get(), config.ACCESSORIES_BACK::set),
+                OptionInstance.createBoolean("config.accessories.wrist", config.ACCESSORIES_WRIST.get(), config.ACCESSORIES_WRIST::set),
+                OptionInstance.createBoolean("config.accessories.belt", config.ACCESSORIES_BELT.get(), config.ACCESSORIES_BELT::set),
+                OptionInstance.createBoolean("config.accessories.charm", config.ACCESSORIES_CHARM.get(), config.ACCESSORIES_CHARM::set)
+        );
     }
 
     @Override
