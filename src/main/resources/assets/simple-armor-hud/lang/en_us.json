@@ -4,6 +4,7 @@
 
   "config.doublehotbar": "Double Hotbar",
   "config.bettermounthud": "Better Mount Hud",
+  "config.accessories": "Accessories",
 
   "config.armorvisible": "Armor visible",
   "config.disablearmorbar": "Disable armor bar",
@@ -24,7 +25,7 @@
 
   "config.title": "Simple armor hud config screen",
   "config.done": "Done",
-  
+
   "config.accessories.arrow": "Arrow slot",
   "config.accessories.cape": "Cape slot",
   "config.accessories.back": "Back slot",
