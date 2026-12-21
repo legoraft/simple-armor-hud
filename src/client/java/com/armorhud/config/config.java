@@ -97,7 +97,7 @@ public class config {
         }
 
         try {
-            properties.store(Files.newOutputStream(CONFIG_PATH), "Simple Survival Tweaks config file");
+            properties.store(Files.newOutputStream(CONFIG_PATH), "Simple Armor Hud config file");
         } catch (IOException e) {
             armorHud.LOGGER.error("Failed to write config");
         }
