@@ -1,5 +1,6 @@
 package com.armorhud.armor;
 
+import com.armorhud.armorHud;
 import com.armorhud.config.config;
 import io.wispforest.accessories.api.AccessoriesCapability;
 import net.minecraft.client.player.LocalPlayer;
@@ -21,8 +22,24 @@ public class AccessoriesArmorAccessor implements ArmorAccessor {
 
         if ( capability == null || !config.ACCESSORIES ) { return accessoriesList; }
 
-        capability.getAllEquipped().forEach(entry ->
-                accessoriesList.add(entry.stack()));
+        capability.getAllEquipped().forEach(entry -> {
+            String slotName = entry.reference().slotName();
+
+            switch ( slotName ) {
+                case "arrow":
+                    break;
+                case "cape":
+                    break;
+                case "back":
+                    break;
+                case "wrist":
+                    break;
+                case "belt":
+                    break;
+                case "charm":
+                    break;
+            }
+        });
 
         return accessoriesList;
     }
