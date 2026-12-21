@@ -19,6 +19,12 @@ public class config {
     public static boolean RTL = false;
     public static boolean TRIM_EMPTY_SLOTS = false;
     public static boolean ACCESSORIES = false;
+    public static boolean ACCESSORIES_ARROW = false;
+    public static boolean ACCESSORIES_CAPE = false;
+    public static boolean ACCESSORIES_BACK = false;
+    public static boolean ACCESSORIES_WRIST = false;
+    public static boolean ACCESSORIES_BELT = false;
+    public static boolean ACCESSORIES_CHARM = false;
 
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("armorhud.properties");
 
@@ -41,23 +47,41 @@ public class config {
     public static void write(Properties properties) {
         properties.setProperty("armor_hud", Boolean.toString(ARMOR_HUD));
         properties.setProperty("disable_armor_bar", Boolean.toString(DISABLE_ARMOR_BAR));
+
         properties.setProperty("position", position.name());
         properties.setProperty("trim_empty_slots", Boolean.toString(DISABLE_ARMOR_BAR));
         properties.setProperty("right_to_left", Boolean.toString(RTL));
+
         properties.setProperty("better_mount_hud", Boolean.toString(BETTER_MOUNT_HUD));
         properties.setProperty("double_hotbar", Boolean.toString(DOUBLE_HOTBAR));
         properties.setProperty("accessories", Boolean.toString(ACCESSORIES));
+
+        properties.setProperty("accessories_arrow", Boolean.toString(ACCESSORIES_ARROW));
+        properties.setProperty("accessories_cape", Boolean.toString(ACCESSORIES_CAPE));
+        properties.setProperty("accessories_back", Boolean.toString(ACCESSORIES_BACK));
+        properties.setProperty("accessories_wrist", Boolean.toString(ACCESSORIES_WRIST));
+        properties.setProperty("accessories_belt", Boolean.toString(ACCESSORIES_BELT));
+        properties.setProperty("accessories_charm", Boolean.toString(ACCESSORIES_CHARM));
     }
 
     public void read(Properties properties) {
         ARMOR_HUD = Boolean.parseBoolean(properties.getProperty("armor_hud", "true"));
         DISABLE_ARMOR_BAR = Boolean.parseBoolean(properties.getProperty("disable_armor_bar", "false"));
+
         position = Position.valueOf(properties.getProperty("position", "FOODBAR"));
         RTL = Boolean.parseBoolean(properties.getProperty("right_to_left", "false"));
         TRIM_EMPTY_SLOTS = Boolean.parseBoolean(properties.getProperty("trim_empty_slots", "false"));
+
         BETTER_MOUNT_HUD = Boolean.parseBoolean(properties.getProperty("better_mount_hud", "false"));
         DOUBLE_HOTBAR = Boolean.parseBoolean(properties.getProperty("double_hotbar", "false"));
         ACCESSORIES = Boolean.parseBoolean(properties.getProperty("accessories", "false"));
+
+        ACCESSORIES_ARROW = Boolean.parseBoolean(properties.getProperty("accessories_arrow", "false"));
+        ACCESSORIES_CAPE = Boolean.parseBoolean(properties.getProperty("accessories_cape", "false"));
+        ACCESSORIES_BACK = Boolean.parseBoolean(properties.getProperty("accessories_back", "false"));
+        ACCESSORIES_WRIST = Boolean.parseBoolean(properties.getProperty("accessories_wrist", "false"));
+        ACCESSORIES_BELT = Boolean.parseBoolean(properties.getProperty("accessories_belt", "false"));
+        ACCESSORIES_CHARM = Boolean.parseBoolean(properties.getProperty("accessories_charm", "false"));
     }
 
     public static void save() {

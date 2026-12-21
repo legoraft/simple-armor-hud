@@ -27,16 +27,22 @@ public class AccessoriesArmorAccessor implements ArmorAccessor {
 
             switch ( slotName ) {
                 case "arrow":
+                    if ( config.ACCESSORIES_ARROW ) { accessoriesList.add(entry.stack()); }
                     break;
                 case "cape":
+                    if ( config.ACCESSORIES_CAPE ) { accessoriesList.add(entry.stack()); }
                     break;
                 case "back":
+                    if ( config.ACCESSORIES_BACK ) { accessoriesList.add(entry.stack()); }
                     break;
                 case "wrist":
+                    if ( config.ACCESSORIES_WRIST ) { accessoriesList.add(entry.stack()); }
                     break;
                 case "belt":
+                    if ( config.ACCESSORIES_BELT ) { accessoriesList.add(entry.stack()); }
                     break;
                 case "charm":
+                    if ( config.ACCESSORIES_CHARM ) { accessoriesList.add(entry.stack()); }
                     break;
             }
         });
