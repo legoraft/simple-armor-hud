@@ -22,7 +22,7 @@ public abstract class armorHudMixin {
 
 	@Inject(at = @At("TAIL"), method = "extractItemHotbar")
 	private void renderHud(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-		if( !config.ARMOR_HUD ) { return; }
+		if( !config.ARMOR_HUD.get() ) { return; }
 
 		assert minecraft.player != null;
 
