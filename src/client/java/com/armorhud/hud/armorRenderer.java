@@ -24,7 +24,7 @@ public class armorRenderer {
 
 //      If we trim empty slots, check all slots if they're empty
         int emptyArmorSlots = 0;
-        if ( config.TRIM_EMPTY_SLOTS ) {
+        if ( config.TRIM_EMPTY_SLOTS.get() ) {
             for ( ItemStack stack : armorPieces ) {
                 if ( stack.isEmpty() ) {
                     emptyArmorSlots++;
@@ -37,23 +37,23 @@ public class armorRenderer {
         float x = hungerX + hungerWidth - (7 * emptyArmorSlots) + 2 - (armorWidth * 2);
 
 //      Armor x position calculations
-        if (config.RTL) {
-            if ( config.TRIM_EMPTY_SLOTS ) {
+        if (config.RTL.get()) {
+            if ( config.TRIM_EMPTY_SLOTS.get() ) {
                 x -= (float) (( (float) armorWidth / 2 ) + 0.5);
             }
 
-            if(config.NUMERIC_DURABILITY) {
-                if(!config.TRIM_EMPTY_SLOTS) {
+            if(config.NUMERIC_DURABILITY.get()) {
+                if(!config.TRIM_EMPTY_SLOTS.get()) {
                     x += 5;
                 }
 
                 x += armorWidth;
 
-                switch (config.position.name()) {
-                    case "HOTBAR_LEFT":
+                switch (config.POSITION.get()) {
+                    case HOTBAR_LEFT:
                         x -= 10;
                         break;
-                    case "HOTBAR_RIGHT":
+                    case HOTBAR_RIGHT:
                         x += 8;
                         break;
                 }
@@ -63,9 +63,9 @@ public class armorRenderer {
             armorPieces = armorPieces.reversed();
 
             for ( ItemStack armor : armorPieces ) {
-                if ( config.TRIM_EMPTY_SLOTS && armor.isEmpty() ) continue;
+                if ( config.TRIM_EMPTY_SLOTS.get() && armor.isEmpty() ) continue;
 
-                if(config.NUMERIC_DURABILITY) {
+                if(config.NUMERIC_DURABILITY.get()) {
                     x -= 5;
                 }
 
@@ -73,27 +73,27 @@ public class armorRenderer {
                 renderArmorPiece(graphics, minecraft, minecraft.player, x, armorHeight, armor);
             }
         } else {
-            if ( config.TRIM_EMPTY_SLOTS ) {
+            if ( config.TRIM_EMPTY_SLOTS.get() ) {
                 x += ( (float) hungerWidth / 2 );
             }
 
-            if(config.NUMERIC_DURABILITY) {
+            if(config.NUMERIC_DURABILITY.get()) {
                 x += armorWidth;
 
-                switch (config.position.name()) {
-                    case "HOTBAR_LEFT":
+                switch (config.POSITION.get()) {
+                    case HOTBAR_LEFT:
                         x -= 10;
                         break;
-                    case "HOTBAR_RIGHT":
+                    case HOTBAR_RIGHT:
                         x += 8;
                         break;
                 }
             }
 
             for ( ItemStack armor : armorPieces ) {
-                if (config.TRIM_EMPTY_SLOTS && armor.isEmpty()) continue;
+                if (config.TRIM_EMPTY_SLOTS.get() && armor.isEmpty()) continue;
 
-                if(config.NUMERIC_DURABILITY) {
+                if(config.NUMERIC_DURABILITY.get()) {
                     x -= 5;
                 }
 
@@ -113,7 +113,7 @@ public class armorRenderer {
 
         graphics.itemDecorations(minecraft.font, stack, 0,0);
 
-        if((config.NUMERIC_DURABILITY)) {
+        if(config.NUMERIC_DURABILITY.get()) {
             int armorDura = stack.getMaxDamage() - stack.getDamageValue();
             int armorDuraPercent = (int) Math.floor(((float) armorDura / stack.getMaxDamage()) * 100);
             if (armorDuraPercent == 100) {
@@ -122,7 +122,7 @@ public class armorRenderer {
             }
             String armorText = String.valueOf(armorDura);
             int xText;
-            if (config.numericFormat == config.NumFormat.PERCENT) {
+            if (config.NUMERIC_FORMAT.get() == config.NumFormat.PERCENT) {
                 armorText = armorDuraPercent + "%";
                 xText = 2 - (3*(String.valueOf(armorDuraPercent).length()-1));
             } else {

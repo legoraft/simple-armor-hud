@@ -3,24 +3,116 @@ package com.armorhud.config;
 import com.armorhud.armorHud;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
-import org.apache.logging.log4j.LogManager;
 
+import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Objects;
 import java.util.Properties;
 
 public class config {
 
-    public static boolean BETTER_MOUNT_HUD = false;
-    public static boolean DOUBLE_HOTBAR = false;
-    public static boolean ARMOR_HUD = true;
-    public static boolean DISABLE_ARMOR_BAR = false;
-    public static Position position = Position.FOODBAR;
-    public static boolean RTL = false;
-    public static boolean TRIM_EMPTY_SLOTS = false; // toggles trimming space between empty armor slots
-    public static NumFormat numericFormat = NumFormat.NUM; // toggles numeric display of all armor pieces
-    public static boolean NUMERIC_DURABILITY = false; // use percentage instead of raw value
+    public static final configEntry<Boolean> ARMOR_HUD =
+            new configEntry<>("armor_hud", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.GENERAL);
+
+    public static final configEntry<Boolean> DISABLE_ARMOR_BAR =
+            new configEntry<>("disable_armor_bar", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.GENERAL);
+
+    public static final configEntry<Position> POSITION =
+            new configEntry<>("position", Position.FOODBAR,
+                    Position::valueOf, Position::name,
+                    ConfigCategory.DISPLAY);
+
+    public static final configEntry<NumFormat> NUMERIC_FORMAT =
+            new configEntry<>("numeric_format", NumFormat.NUM,
+                    NumFormat::valueOf, NumFormat::name,
+                    ConfigCategory.DISPLAY);
+
+    public static final configEntry<Boolean> TRIM_EMPTY_SLOTS =
+            new configEntry<>("trim_empty_slots", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.DISPLAY);
+
+    public static final configEntry<Boolean> RTL =
+            new configEntry<>("right_to_left", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.DISPLAY);
+
+    public static final configEntry<Boolean> NUMERIC_DURABILITY =
+            new configEntry<>("numeric_durability", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.DISPLAY);
+
+    public static final configEntry<Boolean> ACCESSORIES =
+            new configEntry<>("accessories", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.COMPATIBILITY);
+
+    public static final configEntry<Boolean> DOUBLE_HOTBAR =
+            new configEntry<>("double_hotbar", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.COMPATIBILITY);
+
+    public static final configEntry<Boolean> BETTER_MOUNT_HUD =
+            new configEntry<>("better_mount_hud", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.COMPATIBILITY);
+
+    public static final configEntry<Boolean> ACCESSORIES_ARROW =
+            new configEntry<>("accessories_arrow", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
+
+    public static final configEntry<Boolean> ACCESSORIES_CAPE =
+            new configEntry<>("accessories_cape", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
+
+    public static final configEntry<Boolean> ACCESSORIES_BACK =
+            new configEntry<>("accessories_back", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
+
+    public static final configEntry<Boolean> ACCESSORIES_WRIST =
+            new configEntry<>("accessories_wrist", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
+
+    public static final configEntry<Boolean> ACCESSORIES_BELT =
+            new configEntry<>("accessories_belt", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
+
+    public static final configEntry<Boolean> ACCESSORIES_CHARM =
+            new configEntry<>("accessories_charm", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.ACCESSORIES);
+
+    private static final List<ConfigValue> CONFIG_OPTIONS = List.of(
+            ARMOR_HUD,
+            DISABLE_ARMOR_BAR,
+            POSITION,
+            RTL,
+            TRIM_EMPTY_SLOTS,
+            NUMERIC_DURABILITY,
+            NUMERIC_FORMAT,
+            ACCESSORIES,
+            DOUBLE_HOTBAR,
+            BETTER_MOUNT_HUD,
+            ACCESSORIES_ARROW,
+            ACCESSORIES_CAPE,
+            ACCESSORIES_BACK,
+            ACCESSORIES_WRIST,
+            ACCESSORIES_BELT,
+            ACCESSORIES_CHARM
+    );
 
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("armorhud.properties");
 
@@ -54,45 +146,36 @@ public class config {
         }
     }
 
-    public static void write(Properties properties) {
-        properties.setProperty("armor_hud", Boolean.toString(ARMOR_HUD));
-        properties.setProperty("disable_armor_bar", Boolean.toString(DISABLE_ARMOR_BAR));
-        properties.setProperty("position", position.name());
-        properties.setProperty("right_to_left", Boolean.toString(RTL));
-        properties.setProperty("trim_empty_slots", Boolean.toString(TRIM_EMPTY_SLOTS));
-        properties.setProperty("better_mount_hud", Boolean.toString(BETTER_MOUNT_HUD));
-        properties.setProperty("double_hotbar", Boolean.toString(DOUBLE_HOTBAR));
-        properties.setProperty("numeric_durability", Boolean.toString(NUMERIC_DURABILITY));
-        properties.setProperty("numeric_format", numericFormat.name());
-    }
-
     public void read(Properties properties) {
-        ARMOR_HUD = Boolean.parseBoolean(properties.getProperty("armor_hud", "true"));
-        DISABLE_ARMOR_BAR = Boolean.parseBoolean(properties.getProperty("disable_armor_bar", "false"));
-        position = Position.valueOf(properties.getProperty("position", "FOODBAR"));
-        RTL = Boolean.parseBoolean(properties.getProperty("right_to_left", "false"));
-        TRIM_EMPTY_SLOTS = Boolean.parseBoolean(properties.getProperty("trim_empty_slots", "false"));
-        BETTER_MOUNT_HUD =  Boolean.parseBoolean(properties.getProperty("better_mount_hud", "false"));
-        DOUBLE_HOTBAR =  Boolean.parseBoolean(properties.getProperty("double_hotbar", "false"));
-        NUMERIC_DURABILITY = Boolean.parseBoolean(properties.getProperty("numeric_durability", "false"));
-        numericFormat = NumFormat.valueOf(properties.getProperty("numeric_format", "NUM"));
+        for ( ConfigValue option : CONFIG_OPTIONS ) {
+            option.deserialize(
+                    properties.getProperty(option.getKey(), option.getDefaultSerialized())
+            );
+        }
     }
 
     public static void save() {
-        Properties properties = new Properties();
-        write(properties);
+        try ( BufferedWriter writer = Files.newBufferedWriter(CONFIG_PATH) ) {
+            writer.write("# Simple Armor Hud config file");
+            writer.newLine();
+            writer.newLine();
 
-        if (!Files.exists(CONFIG_PATH)) {
-            try {
-                Files.createFile(CONFIG_PATH);
-            } catch (IOException e) {
-                armorHud.LOGGER.error("Failed to create config file");
-            }
-        }
+            configEntry.CONFIG_OPTIONS.forEach(((category, configValues) -> {
+                try {
+                    writer.write("# " + category.getDisplayName());
+                    writer.newLine();
 
-        try {
-            properties.store(Files.newOutputStream(CONFIG_PATH), "Simple Armor Hud config file");
-        } catch (IOException e) {
+                    for ( ConfigValue value : configValues ) {
+                        writer.write(value.getKey() + "=" + value.serialize());
+                        writer.newLine();
+                    }
+
+                    writer.newLine();
+                } catch ( IOException e ) {
+                    throw new UncheckedIOException(e);
+                }
+            }));
+        } catch ( IOException e ) {
             armorHud.LOGGER.error("Failed to write config");
         }
     }

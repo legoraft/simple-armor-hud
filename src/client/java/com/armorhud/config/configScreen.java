@@ -26,8 +26,8 @@ public class configScreen extends OptionsSubScreen {
                 OptionInstance.noTooltip(),
                 (component, value) -> value.getDisplayName(),
                 new OptionInstance.Enum<>(java.util.List.of(config.Position.values()), null),
-                config.position,
-                value -> config.position = value
+                config.POSITION.get(),
+                config.POSITION::set
         );
 
         OptionInstance<config.NumFormat> numericFormatOptions = new OptionInstance<>(
@@ -35,29 +35,29 @@ public class configScreen extends OptionsSubScreen {
                 OptionInstance.noTooltip(),
                 (component, value) -> value.getDisplayName(),
                 new OptionInstance.Enum<>(java.util.List.of(config.NumFormat.values()), null),
-                config.numericFormat,
-                value -> config.numericFormat = value
+                config.NUMERIC_FORMAT.get(),
+                config.NUMERIC_FORMAT::set
         );
 
         this.list.addHeader(Component.translatable("config.header.general"));
         this.list.addSmall(
-                OptionInstance.createBoolean("config.armorvisible", config.ARMOR_HUD, v -> config.ARMOR_HUD = v),
-                OptionInstance.createBoolean("config.disablearmorbar", config.DISABLE_ARMOR_BAR, v -> config.DISABLE_ARMOR_BAR = v)
+                OptionInstance.createBoolean("config.armorvisible", config.ARMOR_HUD.get(), config.ARMOR_HUD::set),
+                OptionInstance.createBoolean("config.disablearmorbar", config.DISABLE_ARMOR_BAR.get(), config.DISABLE_ARMOR_BAR::set)
         );
 
         this.list.addHeader(Component.translatable("config.header.display"));
         this.list.addSmall(
                 armorPositionOptions,
-                OptionInstance.createBoolean("config.righttoleft", config.RTL, v -> config.RTL = v),
-                OptionInstance.createBoolean("config.trimemptyslots", config.TRIM_EMPTY_SLOTS, v -> config.TRIM_EMPTY_SLOTS = v),
-                OptionInstance.createBoolean("config.numericdurability", config.NUMERIC_DURABILITY, v -> config.NUMERIC_DURABILITY = v),
+                OptionInstance.createBoolean("config.righttoleft", config.RTL.get(), config.RTL::set),
+                OptionInstance.createBoolean("config.trimemptyslots", config.TRIM_EMPTY_SLOTS.get(), config.TRIM_EMPTY_SLOTS::set),
+                OptionInstance.createBoolean("config.numericdurability", config.NUMERIC_DURABILITY.get(), config.NUMERIC_DURABILITY::set),
                 numericFormatOptions
         );
 
         this.list.addHeader(Component.translatable("config.header.compatibility"));
         this.list.addSmall(
-                OptionInstance.createBoolean("config.doublehotbar", config.DOUBLE_HOTBAR, v -> config.DOUBLE_HOTBAR = v),
-                OptionInstance.createBoolean("config.bettermounthud", config.BETTER_MOUNT_HUD, v -> config.BETTER_MOUNT_HUD = v)
+                OptionInstance.createBoolean("config.doublehotbar", config.DOUBLE_HOTBAR.get(), config.DOUBLE_HOTBAR::set),
+                OptionInstance.createBoolean("config.bettermounthud", config.BETTER_MOUNT_HUD.get(), config.BETTER_MOUNT_HUD::set)
         );
     }
 
