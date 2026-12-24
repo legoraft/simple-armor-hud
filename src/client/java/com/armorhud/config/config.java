@@ -30,6 +30,11 @@ public class config {
                     Position::valueOf, Position::name,
                     ConfigCategory.DISPLAY);
 
+    public static final configEntry<NumFormat> NUMERIC_FORMAT =
+            new configEntry<>("numeric_format", NumFormat.NUM,
+                    NumFormat::valueOf, NumFormat::name,
+                    ConfigCategory.DISPLAY);
+
     public static final configEntry<Boolean> TRIM_EMPTY_SLOTS =
             new configEntry<>("trim_empty_slots", false,
                     Boolean::parseBoolean, Objects::toString,
@@ -37,6 +42,11 @@ public class config {
 
     public static final configEntry<Boolean> RTL =
             new configEntry<>("right_to_left", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.DISPLAY);
+
+    public static final configEntry<Boolean> NUMERIC_DURABILITY =
+            new configEntry<>("numeric_durability", false,
                     Boolean::parseBoolean, Objects::toString,
                     ConfigCategory.DISPLAY);
 
@@ -91,6 +101,8 @@ public class config {
             POSITION,
             RTL,
             TRIM_EMPTY_SLOTS,
+            NUMERIC_DURABILITY,
+            NUMERIC_FORMAT,
             ACCESSORIES,
             DOUBLE_HOTBAR,
             BETTER_MOUNT_HUD,
@@ -112,6 +124,20 @@ public class config {
 
         private final String key;
         Position(String key) {
+            this.key = key;
+        }
+
+        public Component getDisplayName() {
+            return Component.translatable(this.key);
+        }
+    }
+
+    public enum NumFormat {
+        NUM("config.numericformat.num"),
+        PERCENT("config.numericformat.percent");
+
+        private final String key;
+        NumFormat(String key) {
             this.key = key;
         }
 

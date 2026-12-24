@@ -30,6 +30,15 @@ public class configScreen extends OptionsSubScreen {
                 config.POSITION::set
         );
 
+        OptionInstance<config.NumFormat> numericFormatOptions = new OptionInstance<>(
+                "config.numericformat",
+                OptionInstance.noTooltip(),
+                (component, value) -> value.getDisplayName(),
+                new OptionInstance.Enum<>(java.util.List.of(config.NumFormat.values()), null),
+                config.NUMERIC_FORMAT.get(),
+                config.NUMERIC_FORMAT::set
+        );
+
         this.list.addHeader(Component.translatable("config.header.general"));
         this.list.addSmall(
                 OptionInstance.createBoolean("config.armorvisible", config.ARMOR_HUD.get(), config.ARMOR_HUD::set),
@@ -40,7 +49,9 @@ public class configScreen extends OptionsSubScreen {
         this.list.addSmall(
                 armorPositionOptions,
                 OptionInstance.createBoolean("config.righttoleft", config.RTL.get(), config.RTL::set),
-                OptionInstance.createBoolean("config.trimemptyslots", config.TRIM_EMPTY_SLOTS.get(), config.TRIM_EMPTY_SLOTS::set)
+                OptionInstance.createBoolean("config.trimemptyslots", config.TRIM_EMPTY_SLOTS.get(), config.TRIM_EMPTY_SLOTS::set),
+                OptionInstance.createBoolean("config.numericdurability", config.NUMERIC_DURABILITY.get(), config.NUMERIC_DURABILITY::set),
+                numericFormatOptions
         );
 
         this.list.addHeader(Component.translatable("config.header.compatibility"));

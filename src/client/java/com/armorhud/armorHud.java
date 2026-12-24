@@ -42,6 +42,12 @@ public class armorHud implements ClientModInitializer {
                 config.ARMOR_HUD.set(!config.ARMOR_HUD.get());
             }
         });
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (keyBindings.numericDuraToggle.consumeClick()) {
+                config.NUMERIC_DURABILITY.set(!config.NUMERIC_DURABILITY.get());
+            }
+        });
+
     }
 
     public static ArmorAccessor getArmorAccessor() {
