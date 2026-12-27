@@ -43,8 +43,8 @@ public class armorHud implements ClientModInitializer {
             }
         });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (keyBindings.numericDuraToggle.consumeClick()) {
-                config.NUMERIC_DURABILITY.set(!config.NUMERIC_DURABILITY.get());
+            if (keyBindings.numericDuraToggle.consumeClick() && config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE) {
+                config.ADVANCED_DURABILITY_ENABLED.set(!config.ADVANCED_DURABILITY_ENABLED.get());
             }
         });
 

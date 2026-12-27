@@ -11,11 +11,11 @@
 
   "config.righttoleft": "Right to left display",
   "config.trimemptyslots": "Trim Empty Slots",
-  "config.numericdurability": "Advanced Durability",
 
-  "config.numericformat": "Format",
-  "config.numericformat.num": "Numeric",
-  "config.numericformat.percent": "Percentage",
+  "config.advanceddurability": "Advanced Durability",
+  "config.durabilityformat.none": "None",
+  "config.durabilityformat.num": "Numeric",
+  "config.durabilityformat.percent": "Percentage",
 
   "config.armorposition": "Position",
   "config.armorposition.foodbar": "Above Foodbar",

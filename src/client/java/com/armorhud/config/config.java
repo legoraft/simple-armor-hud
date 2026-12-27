@@ -30,9 +30,13 @@ public class config {
                     Position::valueOf, Position::name,
                     ConfigCategory.DISPLAY);
 
-    public static final configEntry<NumFormat> NUMERIC_FORMAT =
-            new configEntry<>("numeric_format", NumFormat.NUM,
-                    NumFormat::valueOf, NumFormat::name,
+    public static final configEntry<DurabilityFormat> ADVANCED_DURABILITY =
+            new configEntry<>("advanced_durability", DurabilityFormat.NONE,
+                    DurabilityFormat::valueOf, DurabilityFormat::name,
+                    ConfigCategory.DISPLAY);
+    public static final configEntry<Boolean> ADVANCED_DURABILITY_ENABLED =
+            new configEntry<>("advanced_durability_enabled", false,
+                    Boolean::parseBoolean, Objects::toString,
                     ConfigCategory.DISPLAY);
 
     public static final configEntry<Boolean> TRIM_EMPTY_SLOTS =
@@ -42,11 +46,6 @@ public class config {
 
     public static final configEntry<Boolean> RTL =
             new configEntry<>("right_to_left", false,
-                    Boolean::parseBoolean, Objects::toString,
-                    ConfigCategory.DISPLAY);
-
-    public static final configEntry<Boolean> NUMERIC_DURABILITY =
-            new configEntry<>("numeric_durability", false,
                     Boolean::parseBoolean, Objects::toString,
                     ConfigCategory.DISPLAY);
 
@@ -101,8 +100,8 @@ public class config {
             POSITION,
             RTL,
             TRIM_EMPTY_SLOTS,
-            NUMERIC_DURABILITY,
-            NUMERIC_FORMAT,
+            ADVANCED_DURABILITY,
+            ADVANCED_DURABILITY_ENABLED,
             ACCESSORIES,
             DOUBLE_HOTBAR,
             BETTER_MOUNT_HUD,
@@ -132,12 +131,13 @@ public class config {
         }
     }
 
-    public enum NumFormat {
-        NUM("config.numericformat.num"),
-        PERCENT("config.numericformat.percent");
+    public enum DurabilityFormat {
+        NONE("config.durabilityformat.none"),
+        NUM("config.durabilityformat.num"),
+        PERCENT("config.durabilityformat.percent");
 
         private final String key;
-        NumFormat(String key) {
+        DurabilityFormat(String key) {
             this.key = key;
         }
 

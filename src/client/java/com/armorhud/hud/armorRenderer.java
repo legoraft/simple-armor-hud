@@ -42,7 +42,7 @@ public class armorRenderer {
                 x -= (float) (( (float) armorWidth / 2 ) + 0.5);
             }
 
-            if(config.NUMERIC_DURABILITY.get()) {
+            if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE || config.ADVANCED_DURABILITY_ENABLED.get()) {
                 if(!config.TRIM_EMPTY_SLOTS.get()) {
                     x += 5;
                 }
@@ -65,7 +65,7 @@ public class armorRenderer {
             for ( ItemStack armor : armorPieces ) {
                 if ( config.TRIM_EMPTY_SLOTS.get() && armor.isEmpty() ) continue;
 
-                if(config.NUMERIC_DURABILITY.get()) {
+                if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE || config.ADVANCED_DURABILITY_ENABLED.get()) {
                     x -= 5;
                 }
 
@@ -77,7 +77,7 @@ public class armorRenderer {
                 x += ( (float) hungerWidth / 2 );
             }
 
-            if(config.NUMERIC_DURABILITY.get()) {
+            if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE || config.ADVANCED_DURABILITY_ENABLED.get()) {
                 x += armorWidth;
 
                 switch (config.POSITION.get()) {
@@ -93,7 +93,7 @@ public class armorRenderer {
             for ( ItemStack armor : armorPieces ) {
                 if (config.TRIM_EMPTY_SLOTS.get() && armor.isEmpty()) continue;
 
-                if(config.NUMERIC_DURABILITY.get()) {
+                if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE || config.ADVANCED_DURABILITY_ENABLED.get()) {
                     x -= 5;
                 }
 
@@ -113,7 +113,7 @@ public class armorRenderer {
 
         graphics.itemDecorations(minecraft.font, stack, 0,0);
 
-        if(config.NUMERIC_DURABILITY.get()) {
+        if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE || config.ADVANCED_DURABILITY_ENABLED.get()) {
             int armorDura = stack.getMaxDamage() - stack.getDamageValue();
             int armorDuraPercent = (int) Math.floor(((float) armorDura / stack.getMaxDamage()) * 100);
             if (armorDuraPercent == 100) {
@@ -122,7 +122,7 @@ public class armorRenderer {
             }
             String armorText = String.valueOf(armorDura);
             int xText;
-            if (config.NUMERIC_FORMAT.get() == config.NumFormat.PERCENT) {
+            if (config.ADVANCED_DURABILITY.get() == config.DurabilityFormat.PERCENT) {
                 armorText = armorDuraPercent + "%";
                 xText = 2 - (3*(String.valueOf(armorDuraPercent).length()-1));
             } else {
