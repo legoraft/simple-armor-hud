@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.Collections;
 import java.util.List;
 
 public class armorRenderer {
@@ -41,7 +42,7 @@ public class armorRenderer {
                 x -= (float) (( (float) armorWidth / 2 ) + 0.5);
             }
 
-            armorPieces = armorPieces.reversed();
+            Collections.reverse(armorPieces);
 
             for ( ItemStack armor : armorPieces ) {
                 if ( config.TRIM_EMPTY_SLOTS.get() && armor.isEmpty() ) continue;

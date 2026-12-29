@@ -3,7 +3,6 @@ package com.armorhud.mixin.client;
 import com.armorhud.armorHud;
 import com.armorhud.config.config;
 import com.armorhud.hud.armorPlacement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
@@ -21,8 +20,8 @@ public abstract class armorHudMixin {
 	@Shadow @Final private Minecraft minecraft;
 	@Unique boolean initialized;
 
-	@Inject(at = @At("TAIL"), method = "renderItemHotbar")
-	private void renderHud(GuiGraphics graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	@Inject(at = @At("TAIL"), method = "renderHotbar")
+	private void renderHud(float f, GuiGraphics guiGraphics, CallbackInfo ci) {
 		if( !config.ARMOR_HUD.get() ) { return; }
 
 		assert minecraft.player != null;
@@ -32,6 +31,6 @@ public abstract class armorHudMixin {
 			initialized = true;
 		}
 
-		armorPlacement.place(graphics, minecraft);
+		armorPlacement.place(guiGraphics, minecraft);
 	}
 }
