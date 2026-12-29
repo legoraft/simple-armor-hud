@@ -16,6 +16,10 @@ repositories {
 		name = "Wisp Forest"
 		url = "https://maven.wispforest.io/releases"
 	}
+	maven {
+		name = "Shedaniel"
+		url = "https://maven.shedaniel.me/"
+	}
 }
 
 loom {
@@ -42,6 +46,7 @@ dependencies {
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	modImplementation "io.wispforest:accessories-fabric:${project.accessories_version}"
+	modImplementation "me.shedaniel.cloth:cloth-config-fabric:11.1.165"
 }
 
 processResources {
