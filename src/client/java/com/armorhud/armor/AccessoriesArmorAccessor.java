@@ -1,4 +1,4 @@
-package com.armorhud.armor;
+/*package com.armorhud.armor;
 
 import com.armorhud.armorHud;
 import com.armorhud.config.config;
@@ -50,3 +50,5 @@ public class AccessoriesArmorAccessor implements ArmorAccessor {
         return accessoriesList;
     }
 }
+
+ */
