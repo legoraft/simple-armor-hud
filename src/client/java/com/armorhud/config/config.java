@@ -30,6 +30,15 @@ public class config {
                     Position::valueOf, Position::name,
                     ConfigCategory.DISPLAY);
 
+    public static final configEntry<DurabilityFormat> ADVANCED_DURABILITY =
+            new configEntry<>("advanced_durability", DurabilityFormat.NONE,
+                    DurabilityFormat::valueOf, DurabilityFormat::name,
+                    ConfigCategory.DISPLAY);
+    public static final configEntry<Boolean> ADVANCED_DURABILITY_ENABLED =
+            new configEntry<>("advanced_durability_enabled", false,
+                    Boolean::parseBoolean, Objects::toString,
+                    ConfigCategory.DISPLAY);
+
     public static final configEntry<Boolean> TRIM_EMPTY_SLOTS =
             new configEntry<>("trim_empty_slots", false,
                     Boolean::parseBoolean, Objects::toString,
@@ -91,6 +100,8 @@ public class config {
             POSITION,
             RTL,
             TRIM_EMPTY_SLOTS,
+            ADVANCED_DURABILITY,
+            ADVANCED_DURABILITY_ENABLED,
             ACCESSORIES,
             DOUBLE_HOTBAR,
             BETTER_MOUNT_HUD,
@@ -112,6 +123,21 @@ public class config {
 
         private final String key;
         Position(String key) {
+            this.key = key;
+        }
+
+        public Component getDisplayName() {
+            return Component.translatable(this.key);
+        }
+    }
+
+    public enum DurabilityFormat {
+        NONE("config.durabilityformat.none"),
+        NUM("config.durabilityformat.num"),
+        PERCENT("config.durabilityformat.percent");
+
+        private final String key;
+        DurabilityFormat(String key) {
             this.key = key;
         }
 

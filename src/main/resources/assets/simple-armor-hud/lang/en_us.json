@@ -1,5 +1,6 @@
 {
   "key.armorhud.armorvisible": "Toggle armor hud on/off",
+  "key.armorhud.numericduravisible": "Toggle advanced durability on/off",
   "key.category.simple-armor-hud.armorhud.toggles": "Simple armor hud",
 
   "config.doublehotbar": "Double Hotbar",
@@ -10,6 +11,11 @@
 
   "config.righttoleft": "Right to left display",
   "config.trimemptyslots": "Trim Empty Slots",
+
+  "config.advanceddurability": "Advanced Durability",
+  "config.durabilityformat.none": "None",
+  "config.durabilityformat.num": "Numeric",
+  "config.durabilityformat.percent": "Percentage",
 
   "config.armorposition": "Position",
   "config.armorposition.foodbar": "Above Foodbar",

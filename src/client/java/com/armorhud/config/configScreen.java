@@ -30,6 +30,15 @@ public class configScreen extends OptionsSubScreen {
                 config.POSITION::set
         );
 
+        OptionInstance<config.DurabilityFormat> advancedDurabilityOptions = new OptionInstance<>(
+                "config.advanceddurability",
+                OptionInstance.noTooltip(),
+                (component, value) -> value.getDisplayName(),
+                new OptionInstance.Enum<>(java.util.List.of(config.DurabilityFormat.values()), null),
+                config.ADVANCED_DURABILITY.get(),
+                config.ADVANCED_DURABILITY::set
+        );
+
         this.list.addHeader(Component.translatable("config.header.general"));
         this.list.addSmall(
                 OptionInstance.createBoolean("config.armorvisible", config.ARMOR_HUD.get(), config.ARMOR_HUD::set),
@@ -39,6 +48,7 @@ public class configScreen extends OptionsSubScreen {
         this.list.addHeader(Component.translatable("config.header.display"));
         this.list.addSmall(
                 armorPositionOptions,
+                advancedDurabilityOptions,
                 OptionInstance.createBoolean("config.righttoleft", config.RTL.get(), config.RTL::set),
                 OptionInstance.createBoolean("config.trimemptyslots", config.TRIM_EMPTY_SLOTS.get(), config.TRIM_EMPTY_SLOTS::set)
         );
