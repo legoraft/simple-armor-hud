@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -16,7 +17,7 @@ import java.util.Properties;
 public class config {
 
     public static final configEntry<Boolean> ARMOR_HUD =
-            new configEntry<>("armor_hud", false,
+            new configEntry<>("armor_hud", true,
                     Boolean::parseBoolean, Objects::toString,
                     ConfigCategory.GENERAL);
 
@@ -151,22 +152,19 @@ public class config {
     public void load() {
         Properties properties = new Properties();
 
-        if (!Files.exists(CONFIG_PATH)) {
-            try {
-                Files.createFile(CONFIG_PATH);
-                save();
+        if (Files.exists(CONFIG_PATH)) {
+            try (InputStream input = Files.newInputStream(CONFIG_PATH)) {
+                properties.load(input);
             } catch (IOException e) {
-                armorHud.LOGGER.error("Failed to create config file");
+                armorHud.LOGGER.error("Failed to read config file", e);
             }
         }
 
-        try {
-            properties.load(Files.newInputStream(CONFIG_PATH));
-        } catch (IOException e) {
-            armorHud.LOGGER.error("Failed to read config");
-        }
-
         read(properties);
+
+        if (!Files.exists(CONFIG_PATH)) {
+            save();
+        }
     }
 
 }
