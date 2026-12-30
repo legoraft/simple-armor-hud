@@ -1,16 +1,22 @@
 pluginManagement {
     repositories {
         maven {
-            name = 'Fabric'
-            url = 'https://maven.fabricmc.net/'
+            name = "FabricMC"
+            url = "https://maven.fabricmc.net/"
         }
+        maven {
+            name = "Kikugie"
+            url = "https://maven.kikugie.dev/releases/"
+        }
+
         mavenCentral()
         gradlePluginPortal()
     }
 }
 
 plugins {
-    id("dev.kikugie.stonecutter").version "0.10"
+    id "dev.kikugie.stonecutter" version "0.10"
+    id "dev.kikugie.loom-back-compat" version "0.4.4"
 }
 
 stonecutter {
@@ -21,3 +27,5 @@ stonecutter {
         versions "26.4.1"
     }
 }
+
+rootProject.name = "Simple Armor Hud"

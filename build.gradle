@@ -1,13 +1,36 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
-	id 'maven-publish'
+	id "dev.kikugie.loom-back-compat"
 }
 
-version = project.minecraft_version + "-" + project.mod_version
-group = project.maven_group
+version = "${property('mod_version')}-${sc.current.version}"
+base.archivesName = property("mod.id")
 
-base {
-	archivesName = project.archives_base_name
+def requiredJava =
+		sc.current.parsed.matches('>=26.1')   ? JavaVersion.VERSION_25 :
+		sc.current.parsed.matches('>=1.20.5') ? JavaVersion.VERSION_21 :
+		sc.current.parsed.matches('>=1.18')   ? JavaVersion.VERSION_17 :
+		sc.current.parsed.matches('>=1.17')   ? JavaVersion.VERSION_16 :
+												JavaVersion.VERSION_1_8
+
+def compatibleVersions = (sc.properties.rawOrNull("mod", "mc_releases")?.asList() ?: [])
+
+loom {
+	fabricModJsonPath = rootProject.file("src/main/fabric.mod.json")
+	accessWidenerPath = sc.process(
+		rootProject.file("src/main/resources/simple-armor-hud.ct"),
+			"build/processed.ct"
+	)
+
+	decompilerOptions.named("vineflower") {
+		options.put("mark-corresponding-synthetics", "1")
+	}
+
+	runConfigs.all {
+		preferGradleTask = true
+		generateRunConfig = true
+		runDirectory = rootProject.file("run")
+		jvmArguments.add("-Dmixin.debug.export=true")
+	}
 }
 
 repositories {
@@ -32,71 +55,50 @@ repositories {
 	}
 }
 
-loom {
-	splitEnvironmentSourceSets()
-
-	mods {
-		"armorhud" {
-			sourceSet sourceSets.main
-			sourceSet sourceSets.client
-		}
-	}
-
-}
-
 dependencies {
-	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	minecraft "com.mojang:minecraft:${sc.current.version}"
+	mappings loom.officialMojangMappings()
 
-	api "com.terraformersmc:modmenu:${project.modmenu_version}"
+	modImplementation "net.fabricmc:fabric-loader:${property('deps.fabric_loader')}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${property('deps.fabric_api')}"
 
-	// Fabric API. This is technically optional, but you probably want it anyway.
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-
-	// Accessories mod
-//	implementation("io.wispforest:accessories-fabric:${project.accessories_version}")
+	api "com.terraformersmc:modmenu:${property('deps.modmenu')}"
 }
 
-processResources {
-	inputs.property "version", project.version
-
-	filesMatching("fabric.mod.json") {
-		expand "version": inputs.properties.version
+tasks.named("processResources") {
+	def register = { Map<String, String> map, String key, String property ->
+		def value = sc.properties.get(property)
+		inputs.property(key, value)
+		map[key] = value
 	}
+
+	def props = [:]
+	register(props, 'id', 'mod.id')
+	register(props, 'name', 'mod.name')
+	register(props, 'version', 'mod.version')
+	register(props, 'minecraft', 'mod.mc_compat')
+
+	filesMatching('fabric.mod.json') { expand(props) }
 }
 
-tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
+tasks.register('buildAndCollect', Copy) {
+	group = 'build'
+	description = 'Builds mod jars and copies results to `build/libs/{mod version}/`'
+
+	inputs.property('version', sc.properties.get('mod.version'))
+	// loomx.mod(Sources)Jar returns the jar task for the applied loom variant
+	from(loomx.modJar.flatMap { it.archiveFile }, loomx.modSourcesJar.flatMap { it.archiveFile })
+	into(rootProject.layout.buildDirectory.file("libs/${sc.properties.get('mod.version')}"))
+}
+
+tasks.withType(ProcessResources).configureEach {
+	def mixinJava = "JAVA_${requiredJava.majorVersion}"
+	filesMatching('*.mixins.json') { expand('java': mixinJava) }
 }
 
 java {
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
-}
+	withSourcesJar()
 
-jar {
-	inputs.property "archivesName", project.base.archivesName
-
-	from("LICENSE") {
-		rename { "${it}_${inputs.properties.archivesName}"}
-	}
-}
-
-// configure the maven publication
-publishing {
-	publications {
-		create("mavenJava", MavenPublication) {
-			artifactId = project.archives_base_name
-			from components.java
-		}
-	}
-
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
-	}
+	targetCompatibility = requiredJava
+	sourceCompatibility = requiredJava
 }
