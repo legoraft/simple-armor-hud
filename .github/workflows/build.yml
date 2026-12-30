@@ -20,9 +20,9 @@ jobs:
         uses: actions/setup-java@v5
         with:
           java-version: |
-            25
-            21
             17
+            21
+            25
           distribution: "microsoft"
 
       - name: Make gradle wrapper executable
