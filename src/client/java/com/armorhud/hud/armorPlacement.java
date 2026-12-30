@@ -1,6 +1,5 @@
 package com.armorhud.hud;
 
-import com.armorhud.armorHud;
 import com.armorhud.config.config;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.Minecraft;
