@@ -17,7 +17,7 @@ import java.util.Properties;
 public class config {
 
     public static final configEntry<Boolean> ARMOR_HUD =
-            new configEntry<>("armor_hud", false,
+            new configEntry<>("armor_hud", true,
                     Boolean::parseBoolean, Objects::toString,
                     ConfigCategory.GENERAL);
 
