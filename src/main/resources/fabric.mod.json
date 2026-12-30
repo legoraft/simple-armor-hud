@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "simple-armor-hud",
+	"id": "${id}",
 	"version": "${version}",
-	"name": "Simple armor hud",
+	"name": "${name}",
 	"description": "A simple mod that adds your armor to the hud above the food bar",
 	"authors": [
 		"LegoRaft"
@@ -13,13 +13,15 @@
 		"issues": "https://github.com/LegoRaft/simple-armor-hud/issues"
 	},
 	"license": "LGPL-2.1",
-	"icon": "assets/simple-armor-hud/icon.png",
+	"icon": "assets/${id}/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"client": [
 			"com.armorhud.armorHud"
 		],
-		"modmenu": [ "com.armorhud.util.armorHudModMenu" ]
+		"modmenu": [
+			"com.armorhud.util.armorHudModMenu"
+		]
 	},
 	"mixins": [
 		"simple-armor-hud.mixins.json",
@@ -29,11 +31,7 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.19.2",
-		"minecraft": ">=26.1",
-		"java": ">=25"
-	},
-    "suggests": {
-        "trinkets": ">=3.7.1"
-    }
+		"fabricloader": ">=0.17",
+		"minecraft": "${minecraft}"
+	}
 }

@@ -15,6 +15,14 @@ def requiredJava =
 def compatibleVersions = (sc.properties.rawOrNull("mod", "mc_releases")?.asList() ?: [])
 
 loom {
+	splitEnvironmentSourceSets()
+	mods {
+		"${sc.properties.get('mod.id')}" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+
 	fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json")
 	accessWidenerPath = sc.process(
 		rootProject.file("src/main/resources/simple-armor-hud.ct"),
