@@ -50,7 +50,6 @@ dependencies {
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	modImplementation "io.wispforest:accessories-fabric:${project.accessories_version}"
-	modImplementation "mezz.jei:jei-${project.minecraft_version}-fabric:15.75.0.244"
 }
 
 processResources {
