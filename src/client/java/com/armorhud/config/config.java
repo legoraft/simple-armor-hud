@@ -20,11 +20,6 @@ public class config {
                     Boolean::parseBoolean, Objects::toString,
                     ConfigCategory.GENERAL);
 
-    public static final configEntry<Boolean> DISABLE_ARMOR_BAR =
-            new configEntry<>("disable_armor_bar", false,
-                    Boolean::parseBoolean, Objects::toString,
-                    ConfigCategory.GENERAL);
-
     public static final configEntry<Position> POSITION =
             new configEntry<>("position", Position.FOODBAR,
                     Position::valueOf, Position::name,
@@ -87,7 +82,6 @@ public class config {
 
     private static final List<ConfigValue> CONFIG_OPTIONS = List.of(
             ARMOR_HUD,
-            DISABLE_ARMOR_BAR,
             POSITION,
             RTL,
             TRIM_EMPTY_SLOTS,

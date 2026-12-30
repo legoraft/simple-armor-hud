@@ -35,9 +35,9 @@ public class configScreen extends Screen {
                 config.POSITION::set
         );
 
-        this.list.addSmall(
-                OptionInstance.createBoolean("config.armorvisible", config.ARMOR_HUD.get(), config.ARMOR_HUD::set),
-                OptionInstance.createBoolean("config.disablearmorbar", config.DISABLE_ARMOR_BAR.get(), config.DISABLE_ARMOR_BAR::set)
+        this.list.addSmall(new OptionInstance<?>[] {
+                    OptionInstance.createBoolean("config.armorvisible", config.ARMOR_HUD.get(), config.ARMOR_HUD::set)
+                }
         );
 
         this.list.addSmall(new OptionInstance<?>[] {
@@ -71,7 +71,7 @@ public class configScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(graphics, mouseX, mouseX, partialTick);
+        this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 

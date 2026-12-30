@@ -75,8 +75,8 @@ public class armorPlacement {
         int armorAdjustment = 0;
         int healthDisplacement = 0;
 
-        if ( minecraft.player.getMaxHealth() + minecraft.player.getMaxAbsorption() < 180 ) {
-            int playerHealthRows = (int) Math.ceil( (minecraft.player.getMaxHealth() + minecraft.player.getMaxAbsorption() ) / 20);
+        if ( minecraft.player.getMaxHealth() + minecraft.player.getAbsorptionAmount() < 180 ) {
+            int playerHealthRows = (int) Math.ceil( (minecraft.player.getMaxHealth() + minecraft.player.getAbsorptionAmount() ) / 20);
             healthDisplacement = (10 * playerHealthRows) - ((playerHealthRows > 2) ? (playerHealthRows - 2) * (playerHealthRows - 1) : 0);
 
             armorAdjustment = -healthDisplacement;
@@ -84,8 +84,6 @@ public class armorPlacement {
 
         if ( minecraft.player.isCreative() ) {
             armorAdjustment = 16 + healthDisplacement;
-        } else if ( config.DISABLE_ARMOR_BAR.get() ) {
-            armorAdjustment = 10 - healthDisplacement;
         }
 
         return armorAdjustment;
