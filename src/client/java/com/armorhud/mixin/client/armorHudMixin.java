@@ -8,7 +8,10 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 //? if <=26.1
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+//? if <=1.21.11
+import net.minecraft.client.gui.GuiGraphics;
+//? if >=26.1
+//import net.minecraft.client.gui.GuiGraphicsExtractor;
 //? if >=26.2
 //import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Final;
@@ -28,9 +31,14 @@ public abstract class armorHudMixin {
 	@Shadow @Final private Minecraft minecraft;
 	@Unique boolean initialized;
 
-	@Inject(at = @At("TAIL"), method = "extractItemHotbar")
-	//? if <=26.3
-	private void renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	//? if <=1.21.11
+	@Inject(at = @At("TAIL"), method = "renderItemHotbar")
+	//? if >=26.1
+	//@Inject(at = @At("TAIL"), method = "extractItemHotbar")
+	//? if <=1.21.11
+	private void renderHud(GuiGraphics graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	//? if <=26.3 >1.21.11
+	//private void renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
 	//? else if >=26.4
 	//private void renderHud(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if( !config.ARMOR_HUD.get() ) { return; }
