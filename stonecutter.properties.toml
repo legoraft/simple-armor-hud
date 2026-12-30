@@ -10,6 +10,6 @@ loomx.loom_version = "1.20.2"
 mod.mc_compat = ">=26.4 <=26.4.1"
 mod.mc_releases = ["26.4", "26.4.1"]
 
-["26.3"]
-mod.mc_compat = "26.3"
-mod.mc_releases = ["26.3"]
+["26.2"]
+mod.mc_compat = ">=26.2"
+mod.mc_releases = ["26.2", "26.3"]
