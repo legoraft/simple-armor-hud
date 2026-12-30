@@ -31,5 +31,7 @@ jobs:
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: Armorhud
-          path: build/libs/
+          name: simple-armor-hud-builds
+          path: |
+            versions/*/build/libs/simple-armor-hud-*.jar
+            !versions/*/build/libs/*-sources.jar
