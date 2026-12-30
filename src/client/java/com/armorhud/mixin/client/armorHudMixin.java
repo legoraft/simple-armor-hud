@@ -3,6 +3,8 @@ package com.armorhud.mixin.client;
 import com.armorhud.armorHud;
 import com.armorhud.config.config;
 import com.armorhud.hud.armorPlacement;
+//? if <=26.3
+//import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -21,6 +23,9 @@ public abstract class armorHudMixin {
 	@Unique boolean initialized;
 
 	@Inject(at = @At("TAIL"), method = "extractItemHotbar")
+	//? if <=26.3
+	//private void renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	//? else if >=26.4
 	private void renderHud(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if( !config.ARMOR_HUD.get() ) { return; }
 
