@@ -10,28 +10,35 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - name: checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: validate gradle wrapper
+      - name: Validate gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
 
-      - name: setup jdk
+      - name: Setup jdk
         uses: actions/setup-java@v5
         with:
-          java-version: '25'
-          distribution: 'microsoft'
+          java-version: |
+            25
+            21
+            17
+          distribution: "microsoft"
 
-      - name: make gradle wrapper executable
+      - name: Make gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: build
+      - name: Build
         run: ./gradlew build
 
-      - name: capture build artifacts
+      - name: Capture build artifacts
+        run:
+          mkdir -p artifacts
+          find versions -type f -name "simple-armor-hud-*.jar" ! -name "*-sources.jar" -exec cp {} artifacts/ \;
+
+      - name: Upload build artifacts
         uses: actions/upload-artifact@v7
         with:
           name: simple-armor-hud-builds
-          path: |
-            versions/*/build/libs/simple-armor-hud-*.jar
-            !versions/*/build/libs/*-sources.jar
+          path: artifacts/*.jar
+          if-no-files-found: error
