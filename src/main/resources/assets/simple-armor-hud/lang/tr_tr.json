@@ -1,0 +1,32 @@
+{
+  "key.armorhud.armorvisible": "Zırh Göstergesini Açma/Kapama",
+  "key.armorhud.numericduravisible": "Ayrıntılı Dayanıklılığı Açma/Kapama",
+  "key.category.simple-armor-hud.armorhud.toggles": "Simple Armor Hud",
+
+  "config.doublehotbar": "Double Hotbar",
+  "config.bettermounthud": "Better Mount Hud",
+
+  "config.armorvisible": "Zırhı göster",
+  "config.disablearmorbar": "Zırh çubuğunu gizle",
+
+  "config.righttoleft": "Sağdan sola göster",
+  "config.trimemptyslots": "Boş Yuvaları Gizle",
+
+  "config.advanceddurability": "Ayrıntılı Dayanıklılık",
+  "config.durabilityformat.none": "Yok",
+  "config.durabilityformat.num": "Sayı",
+  "config.durabilityformat.percent": "Yüzde",
+
+  "config.armorposition": "Konum",
+  "config.armorposition.foodbar": "Açlık Çubuğunun Üstü",
+  "config.armorposition.healthbar": "Can Çubuğunun Üstü",
+  "config.armorposition.hotbar_left": "Araç Çubuğunun Solu",
+  "config.armorposition.hotbar_right": "Araç Çubuğunun Sağı",
+
+  "config.header.general": "Genel",
+  "config.header.compatibility": "Uyumluluk",
+  "config.header.display": "Görünüm",
+
+  "config.title": "Simple Armor Hud Ayarları",
+  "config.done": "Bitti"
+}
