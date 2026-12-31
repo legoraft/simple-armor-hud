@@ -1,6 +1,5 @@
 plugins {
 	id("dev.kikugie.loom-back-compat")
-	id("com.diffplug.spotless") version "8.12.0"
 }
 
 version = "${sc.properties["mod.version"]}-${sc.current.version}"
@@ -100,27 +99,4 @@ java {
 
 	targetCompatibility = requiredJava
 	sourceCompatibility = requiredJava
-}
-
-spotless {
-	format("misc") {
-		target(".properties", "**/.gitignore")
-
-		trimTrailingWhitespace()
-		leadingTabsToSpaces()
-		endWithNewline()
-	}
-
-	java {
-		removeUnusedImports()
-		expandWildcardImports()
-		shortenFullyQualifiedTypes()
-		replaceStaticImports()
-
-		googleJavaFormat("1.8").aosp().formatJavadoc(false).reorderImports(false).cleanup(false)
-	}
-
-	kotlin {
-		ktlint()
-	}
 }
