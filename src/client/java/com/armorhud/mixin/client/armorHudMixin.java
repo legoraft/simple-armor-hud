@@ -37,9 +37,9 @@ public abstract class armorHudMixin {
 	@Inject(at = @At("TAIL"), method = "extractItemHotbar")
 	//? if <=1.21.11
 	//private void renderHud(GuiGraphics graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-	//? if <=26.3 >1.21.11
+	//? if >1.21.11 <=26.3
 	//private void renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-	//? else if >=26.4
+	//? elif >=26.4
 	private void renderHud(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if( !config.ARMOR_HUD.get() ) { return; }
 

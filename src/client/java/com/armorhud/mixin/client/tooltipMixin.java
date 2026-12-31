@@ -23,8 +23,8 @@ public abstract class tooltipMixin {
     public int renderHeldItemTooltip(int k, GuiGraphics graphics) {
     *///?}
     //? if >=26.1 {
-    @ModifyVariable(method = "extractSelectedItemName", at = @At("STORE"), ordinal = 2)
-    public int renderHeldItemTooltip(int k, GuiGraphicsExtractor graphics) {
+    @ModifyVariable(method = "extractSelectedItemName", at = @At("STORE"), name = "y")
+    public int renderHeldItemTooltip(int y, GuiGraphicsExtractor graphics) {
     //?}
         return graphics.guiHeight() - 62;
     }

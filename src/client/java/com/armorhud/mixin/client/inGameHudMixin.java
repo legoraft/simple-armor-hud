@@ -1,7 +1,7 @@
 package com.armorhud.mixin.client;
 
 import com.armorhud.config.config;
-//? if <=26.1
+//? if >1.21.11 <=26.1
 //import net.minecraft.client.gui.Gui;
 //? if <=1.21.11
 //import net.minecraft.client.gui.GuiGraphics;
@@ -27,7 +27,7 @@ public abstract class inGameHudMixin {
     *///?}
     //? if >=26.1 {
     @Inject(method = "extractArmor", at=@At("HEAD"), cancellable = true)
-    private static void checkArmor(GuiGraphicsExtractor context, Player player, int i, int j, int k, int x, CallbackInfo ci) {
+    private static void checkArmor(GuiGraphicsExtractor graphics, Player player, int i, int j, int k, int x, CallbackInfo ci) {
     //?}
         if (config.DISABLE_ARMOR_BAR.get()) {
             ci.cancel();
