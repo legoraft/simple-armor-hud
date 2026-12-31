@@ -1,7 +1,7 @@
 package com.armorhud.mixin.client;
 
 import com.armorhud.config.config;
-//? if >1.21.11 <=26.1
+//? if <=26.1
 //import net.minecraft.client.gui.Gui;
 //? if <=1.21.11
 //import net.minecraft.client.gui.GuiGraphics;
