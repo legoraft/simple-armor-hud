@@ -21,11 +21,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //@Mixin(Gui.class)
 public abstract class inGameHudMixin {
 
-    //? <=1.21.11 {
+    //? if <=1.21.11 {
     /*@Inject(method = "renderArmor", at=@At("HEAD"), cancellable = true)
     private static void checkArmor(GuiGraphics context, Player player, int i, int j, int k, int x, CallbackInfo ci) {
     *///?}
-    //? >=26.1 {
+    //? if >=26.1 {
     @Inject(method = "extractArmor", at=@At("HEAD"), cancellable = true)
     private static void checkArmor(GuiGraphicsExtractor context, Player player, int i, int j, int k, int x, CallbackInfo ci) {
     //?}
