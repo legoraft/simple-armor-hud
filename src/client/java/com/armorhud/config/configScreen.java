@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 
 @Environment(EnvType.CLIENT)
 public class configScreen extends OptionsSubScreen {
-    private final Screen parent;
+    public Screen parent;
 
     public configScreen(Screen parent) {
         super(parent, Minecraft.getInstance().options, Component.translatable("config.title"));

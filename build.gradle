@@ -65,7 +65,7 @@ dependencies {
 	modImplementation "net.fabricmc:fabric-loader:${property('deps.fabric_loader')}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${property('deps.fabric_api')}"
 
-	api "com.terraformersmc:modmenu:${property('deps.modmenu')}"
+	modImplementation "com.terraformersmc:modmenu:${property('deps.modmenu')}"
 }
 
 tasks.named("processResources") {
