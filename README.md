@@ -35,6 +35,7 @@ This mod currently supports the following languages:
 - German
 - Vietnamese
 - Traditional Chinese
+- Turkish
 
 If you see any missing languages or ar familiar translating, feel free to open a [pull request](https://github.com/legoraft/simple-armor-hud/pulls) and add your translation in a new [lang file](./src/main/resources/assets/simple-armor-hud/lang). The [`en_us.json`](./src/main/resources/assets/simple-armor-hud/lang/en_us.json) file is the source of truth for translation keys, so reference that one.
 
