@@ -71,7 +71,7 @@ public class armorRenderer {
             for ( ItemStack armor : armorPieces ) {
                 if ( config.TRIM_EMPTY_SLOTS.get() && armor.isEmpty() ) continue;
 
-                if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE || config.ADVANCED_DURABILITY_ENABLED.get()) {
+                if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE && config.ADVANCED_DURABILITY_ENABLED.get()) {
                     x -= 5;
                 }
 
@@ -83,7 +83,7 @@ public class armorRenderer {
                 x += ( (float) hungerWidth / 2 );
             }
 
-            if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE || config.ADVANCED_DURABILITY_ENABLED.get()) {
+            if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE && config.ADVANCED_DURABILITY_ENABLED.get()) {
                 x += armorWidth;
 
                 switch (config.POSITION.get()) {
@@ -99,7 +99,7 @@ public class armorRenderer {
             for ( ItemStack armor : armorPieces ) {
                 if (config.TRIM_EMPTY_SLOTS.get() && armor.isEmpty()) continue;
 
-                if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE || config.ADVANCED_DURABILITY_ENABLED.get()) {
+                if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE && config.ADVANCED_DURABILITY_ENABLED.get()) {
                     x -= 5;
                 }
 
@@ -128,7 +128,7 @@ public class armorRenderer {
         //? if >=26.1
         graphics.itemDecorations(minecraft.font, stack, 0, 0);
 
-        if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE || config.ADVANCED_DURABILITY_ENABLED.get()) {
+        if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE && config.ADVANCED_DURABILITY_ENABLED.get()) {
             int armorDura = stack.getMaxDamage() - stack.getDamageValue();
             int armorDuraPercent = (int) Math.floor(((float) armorDura / stack.getMaxDamage()) * 100);
             if (armorDuraPercent == 100) {

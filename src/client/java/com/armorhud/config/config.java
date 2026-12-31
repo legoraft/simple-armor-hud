@@ -36,7 +36,7 @@ public class config {
                     DurabilityFormat::valueOf, DurabilityFormat::name,
                     ConfigCategory.DISPLAY);
     public static final configEntry<Boolean> ADVANCED_DURABILITY_ENABLED =
-            new configEntry<>("advanced_durability_enabled", false,
+            new configEntry<>("advanced_durability_enabled", true,
                     Boolean::parseBoolean, Objects::toString,
                     ConfigCategory.DISPLAY);
 
