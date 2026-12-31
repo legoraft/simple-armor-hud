@@ -4,9 +4,9 @@ import com.armorhud.config.config;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.Minecraft;
 //? if <=1.21.11
-import net.minecraft.client.gui.GuiGraphics;
+//import net.minecraft.client.gui.GuiGraphics;
 //? if >=26.1
-//import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -17,9 +17,9 @@ public class armorPlacement {
     private static final int HOTBAR_RIGHT_X = 165;
 
     //? if <=1.21.11
-    public static void place(GuiGraphics graphics, Minecraft minecraft) {
+    //public static void place(GuiGraphics graphics, Minecraft minecraft) {
     //? if >=26.1
-    //public static void place(GuiGraphicsExtractor graphics, Minecraft minecraft) {
+    public static void place(GuiGraphicsExtractor graphics, Minecraft minecraft) {
         int armorHeight = 0;
         armorHeight = calculateArmorHeight(graphics, minecraft, armorHeight);
 
@@ -48,9 +48,9 @@ public class armorPlacement {
     }
 
     //? if <=1.21.11
-    public static int calculateArmorHeight(GuiGraphics graphics, Minecraft minecraft, int armorHeight) {
+    //public static int calculateArmorHeight(GuiGraphics graphics, Minecraft minecraft, int armorHeight) {
     //? if >=26.1
-    //public static int calculateArmorHeight(GuiGraphicsExtractor graphics, Minecraft minecraft, int armorHeight) {
+    public static int calculateArmorHeight(GuiGraphicsExtractor graphics, Minecraft minecraft, int armorHeight) {
         int scaledHeight = graphics.guiHeight();
         armorHeight = heightPosition(scaledHeight, armorHeight);
 

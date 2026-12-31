@@ -5,9 +5,9 @@ import com.armorhud.armorHud;
 import com.armorhud.config.config;
 import net.minecraft.client.Minecraft;
 //? if <=1.21.11
-import net.minecraft.client.gui.GuiGraphics;
+//import net.minecraft.client.gui.GuiGraphics;
 //? if >=26.1
-//import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -16,9 +16,9 @@ import java.util.List;
 
 public class armorRenderer {
     //? if <=1.21.11
-    public static void renderArmor(GuiGraphics graphics, Minecraft minecraft, int armorHeight, int startXPosition) {
+    //public static void renderArmor(GuiGraphics graphics, Minecraft minecraft, int armorHeight, int startXPosition) {
     //? if >=26.1
-    //public static void renderArmor(GuiGraphicsExtractor graphics, Minecraft minecraft, int armorHeight, int startXPosition) {
+    public static void renderArmor(GuiGraphicsExtractor graphics, Minecraft minecraft, int armorHeight, int startXPosition) {
         int scaledWidth = graphics.guiWidth();
 
         assert minecraft.player != null;
@@ -110,23 +110,23 @@ public class armorRenderer {
     }
 
     //? if <=1.21.11
-    public static void renderArmorPiece(GuiGraphics graphics, Minecraft minecraft, Player player, float x, float y, ItemStack stack) {
+    //public static void renderArmorPiece(GuiGraphics graphics, Minecraft minecraft, Player player, float x, float y, ItemStack stack) {
     //? if >=26.1
-    //public static void renderArmorPiece(GuiGraphicsExtractor graphics, Minecraft minecraft, Player player, float x, float y, ItemStack stack) {
+    public static void renderArmorPiece(GuiGraphicsExtractor graphics, Minecraft minecraft, Player player, float x, float y, ItemStack stack) {
         if ( stack.isEmpty() ) return;
 
         graphics.pose().pushMatrix();
         graphics.pose().translate(x, y);
 
         //? if <=1.21.11
-        graphics.renderItem(player, stack, 0, 0, 1);
+        //graphics.renderItem(player, stack, 0, 0, 1);
         //? if >=26.1
-        //graphics.item(player, stack, 0, 0, 1);
+        graphics.item(player, stack, 0, 0, 1);
 
         //? if <=1.21.11
-        graphics.renderItemDecorations(minecraft.font, stack, 0, 0);
+        //graphics.renderItemDecorations(minecraft.font, stack, 0, 0);
         //? if >=26.1
-        //graphics.itemDecorations(minecraft.font, stack, 0, 0);
+        graphics.itemDecorations(minecraft.font, stack, 0, 0);
 
         if(config.ADVANCED_DURABILITY.get() != config.DurabilityFormat.NONE || config.ADVANCED_DURABILITY_ENABLED.get()) {
             int armorDura = stack.getMaxDamage() - stack.getDamageValue();
@@ -145,9 +145,9 @@ public class armorRenderer {
             }
 
             //? if <=1.21.11
-            graphics.drawString(minecraft.font, armorText, xText, -8, ARGB.opaque(stack.getBarColor()), true);
+            //graphics.drawString(minecraft.font, armorText, xText, -8, ARGB.opaque(stack.getBarColor()), true);
             //? if >=26.1
-            //graphics.text(minecraft.font, armorText, xText, -8, ARGB.opaque(stack.getBarColor()), true);
+            graphics.text(minecraft.font, armorText, xText, -8, ARGB.opaque(stack.getBarColor()), true);
         }
         graphics.pose().popMatrix();
     }
