@@ -27,7 +27,7 @@ public abstract class inGameHudMixin {
     *///?}
     //? if >=26.1 {
     @Inject(method = "extractArmor", at=@At("HEAD"), cancellable = true)
-    private static void checkArmor(GuiGraphicsExtractor graphics, Player player, int i, int j, int k, int x, CallbackInfo ci) {
+    private static void checkArmor(GuiGraphicsExtractor graphics, Player player, int yLineBase, int numHealthRows, int healthRowHeight, int xLeft, CallbackInfo ci) {
     //?}
         if (config.DISABLE_ARMOR_BAR.get()) {
             ci.cancel();
