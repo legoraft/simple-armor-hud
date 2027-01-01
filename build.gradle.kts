@@ -157,7 +157,7 @@ publishMods {
 		avatarUrl = "https://cdn.modrinth.com/data/tJflAtvJ/cbb174325867d7aed483395140fa6d44057f2ed4.png"
 		content = changelog.map { "# A new armorhud version has been released! \n" + it }
 
-		setPlatforms(publishMods.platforms.modrinth, publishMods.platforms.modrinth)
+		setPlatformsAllFrom(project)
 
 		style {
 			look = "CLASSIC"

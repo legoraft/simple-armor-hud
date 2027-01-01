@@ -49,6 +49,7 @@ jobs:
         env:
           MODRINTH_API_KEY: ${{ secrets.MODRINTH_PAT }}
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_KEY }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
 
       - name: Release
         uses: softprops/action-gh-release@v3
