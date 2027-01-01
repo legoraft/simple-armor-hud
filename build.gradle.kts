@@ -138,4 +138,16 @@ publishMods {
 			id = "P7dR8mSH"
 		}
 	}
+
+	curseforge {
+		accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+
+		projectId = "517757"
+		client = true
+		server = false
+
+		minecraftVersions.addAll(compatibleVersions)
+
+		requires("fabric-api")
+	}
 }
