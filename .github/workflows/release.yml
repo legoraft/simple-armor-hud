@@ -1,0 +1,48 @@
+name: Publish release
+on:
+  release:
+    types: [ "published" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: |
+            17
+            21
+            25
+          distribution: "microsoft"
+
+      - name: Get changelog
+        run: |
+          jq -r '.release.body // empty' "$GITHUB_EVENT_PATH" > CHANGELOG.md
+          test -s CHANGELOG.md || {
+            echo "Release changelog is empty!"
+            exit 1
+          }
+          echo "Release changelog generated!"
+
+      - name: Make gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build
+        run: ./gradlew build
+
+      - name: Publish
+        run: ./gradlew publishMods
+        env:
+          MODRINTH_API_KEY: ${{ secrets.MODRINTH_PAT }}
+
+      - name: Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: "versions/**/build/libs/!(*-@(dev|sources|javadoc|all)).jar"
