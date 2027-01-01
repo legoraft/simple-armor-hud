@@ -1,8 +1,9 @@
 plugins {
 	id("dev.kikugie.loom-back-compat")
+	id("me.modmuss50.mod-publish-plugin") version "2.2.1"
 }
 
-version = "${sc.properties["mod.version"]}-${sc.current.version}"
+version = "${sc.properties["mod_version"]}-${sc.current.version}"
 base.archivesName = sc.properties["mod.id"]
 
 val requiredJava: JavaVersion = when {
@@ -15,6 +16,8 @@ val requiredJava: JavaVersion = when {
 
 val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releases")
 	?.asList().orEmpty().map { it.toString() }
+
+val changeLogFile = rootProject.file("CHANGELOG.md")
 
 loom {
 	splitEnvironmentSourceSets()
@@ -99,4 +102,38 @@ java {
 
 	targetCompatibility = requiredJava
 	sourceCompatibility = requiredJava
+}
+
+publishMods {
+	val displayVersions = compatibleVersions.map { version ->
+		if (!version.startsWith("1.21") && !version.startsWith("1.20")) {
+			version.split(".").take(2).joinToString(".")
+		} else {
+			version
+		}
+	}.distinct()
+
+	dryRun = true
+	version = sc.properties["mod_version"]
+	displayName = "${sc.properties["mod_version"]} - ${displayVersions.joinToString("-")}"
+	type = STABLE
+
+	modLoaders.add("fabric")
+	file = loomx.modJar.flatMap { it.archiveFile }
+	changelog = if (changeLogFile.isFile) {
+		changeLogFile.readText()
+	} else {
+		"Check the github release for changes."
+	}
+
+	modrinth {
+		projectId = "tJflAtvJ"
+		environment = CLIENT_ONLY
+
+		minecraftVersions.addAll(compatibleVersions)
+
+		requires {
+			id = "P7dR8mSH"
+		}
+	}
 }
