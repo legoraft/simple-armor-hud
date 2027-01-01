@@ -113,7 +113,6 @@ publishMods {
 		}
 	}.distinct()
 
-	dryRun = true
 	version = sc.properties["mod_version"]
 	displayName = "${sc.properties["mod_version"]} - ${displayVersions.joinToString("-")}"
 	type = STABLE
