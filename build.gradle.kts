@@ -149,4 +149,19 @@ publishMods {
 
 		requires("fabric-api")
 	}
+
+	discord {
+		webhookUrl = providers.environmentVariable("DISCORD_WEBHOOK")
+
+		username = "Armorhud Announcer"
+		avatarUrl = "https://cdn.modrinth.com/data/tJflAtvJ/cbb174325867d7aed483395140fa6d44057f2ed4.png"
+		content = changelog.map { "# A new armorhud version has been released! \n" + it }
+
+		setPlatforms(publishMods.platforms.modrinth, publishMods.platforms.modrinth)
+
+		style {
+			look = "CLASSIC"
+			link = "BUTTON"
+		}
+	}
 }
