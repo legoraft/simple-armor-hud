@@ -127,6 +127,8 @@ publishMods {
 	}
 
 	modrinth {
+		accessToken = providers.environmentVariable("MODRINTH_API_KEY")
+
 		projectId = "tJflAtvJ"
 		environment = CLIENT_ONLY
 
