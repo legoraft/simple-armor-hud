@@ -48,6 +48,7 @@ jobs:
         run: ./gradlew publishMods
         env:
           MODRINTH_API_KEY: ${{ secrets.MODRINTH_PAT }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_KEY }}
 
       - name: Release
         uses: softprops/action-gh-release@v3
