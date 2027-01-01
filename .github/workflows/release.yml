@@ -25,10 +25,17 @@ jobs:
       - name: Get changelog
         run: |
           jq -r '.release.body // empty' "$GITHUB_EVENT_PATH" > CHANGELOG.md
+          
+          sed -i -E \
+            -e 's|#([0-9]+)|[#\1](https://github.com/legoraft/simple-armor-hud/issues/\1)|g' \
+            -e 's|@([a-zA-Z0-9_-]+)|[@\1](https://github.com/\1)|g' \
+            CHANGELOG.md
+          
           test -s CHANGELOG.md || {
             echo "Release changelog is empty!"
             exit 1
           }
+          
           echo "Release changelog generated!"
 
       - name: Make gradle wrapper executable
