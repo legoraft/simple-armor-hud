@@ -22,6 +22,6 @@ mod.mc_releases = ["26.1"]
 mod.mc_compat = "1.21.11"
 mod.mc_releases = ["1.21.11"]
 
-["1.21.9"]
+["1.21.10"]
 mod.mc_compat = ">=1.21.9 <=1.21.10"
 mod.mc_releases = ["1.21.9", "1.21.10"]
