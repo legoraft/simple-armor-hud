@@ -91,6 +91,13 @@ dependencies {
 	}
 }
 
+sourceSets.getByName("client").java {
+	if (sc.current.parsed < "26.1") {
+		exclude("com/armorhud/armor/TrinketsArmorAccessor.java")
+		exclude("com/armorhud/armor/AccessoriesArmorAccessor.java")
+	}
+}
+
 tasks {
 	withType<ProcessResources>().configureEach {
 		val mixinJava = "JAVA_${requiredJava.majorVersion}"
