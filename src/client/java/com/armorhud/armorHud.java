@@ -1,6 +1,7 @@
 package com.armorhud;
 
 import com.armorhud.armor.ArmorAccessor;
+import com.armorhud.armor.ArmorIntegrations;
 import com.armorhud.armor.CombinedArmorAccessor;
 import com.armorhud.armor.VanillaArmorAccessor;
 import com.armorhud.config.config;
@@ -23,6 +24,8 @@ public class armorHud implements ClientModInitializer {
         LOGGER.info("Simple Armor Hud loaded!");
         armorAccessor = new CombinedArmorAccessor();
         armorAccessor.addAccessor(new VanillaArmorAccessor());
+
+        ArmorIntegrations.register(armorAccessor);
 
         CONFIG.load();
         armorHudRegistries.registerArmorHud();
