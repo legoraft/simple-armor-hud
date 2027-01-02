@@ -19,6 +19,24 @@ val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releas
 
 val changeLogFile = rootProject.file("CHANGELOG.md")
 
+stonecutter {
+	swaps["header_swap"] = when {
+		current.parsed >= "1.21.11" ->
+			"this.list.addHeader(Component.translatable($1));"
+		else ->
+			"""
+			this.list.addSmall(
+                new StringWidget(
+                	this.list.getRowWidth(), 20,
+               		Component.translatable($1),
+                    Minecraft.getInstance().font
+                ),
+                null
+        	);
+			""".trimIndent()
+	}
+}
+
 loom {
 	splitEnvironmentSourceSets()
 

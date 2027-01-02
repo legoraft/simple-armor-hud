@@ -4,6 +4,8 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
+//? if <= 1.21.10
+//import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsSubScreen;
 import net.minecraft.network.chat.Component;
@@ -39,13 +41,19 @@ public class configScreen extends OptionsSubScreen {
                 config.ADVANCED_DURABILITY::set
         );
 
+        //$ header_swap '"config.header.general"' {
         this.list.addHeader(Component.translatable("config.header.general"));
+        //$}
+
         this.list.addSmall(
                 OptionInstance.createBoolean("config.armorvisible", config.ARMOR_HUD.get(), config.ARMOR_HUD::set),
                 OptionInstance.createBoolean("config.disablearmorbar", config.DISABLE_ARMOR_BAR.get(), config.DISABLE_ARMOR_BAR::set)
         );
 
+        //$ header_swap '"config.header.display"' {
         this.list.addHeader(Component.translatable("config.header.display"));
+        //$}
+
         this.list.addSmall(
                 armorPositionOptions,
                 advancedDurabilityOptions,
@@ -53,7 +61,10 @@ public class configScreen extends OptionsSubScreen {
                 OptionInstance.createBoolean("config.trimemptyslots", config.TRIM_EMPTY_SLOTS.get(), config.TRIM_EMPTY_SLOTS::set)
         );
 
+        //$ header_swap '"config.header.compatibility"' {
         this.list.addHeader(Component.translatable("config.header.compatibility"));
+        //$}
+
         this.list.addSmall(
                 OptionInstance.createBoolean("config.doublehotbar", config.DOUBLE_HOTBAR.get(), config.DOUBLE_HOTBAR::set),
                 OptionInstance.createBoolean("config.bettermounthud", config.BETTER_MOUNT_HUD.get(), config.BETTER_MOUNT_HUD::set)
