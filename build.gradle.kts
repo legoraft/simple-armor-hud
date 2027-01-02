@@ -69,6 +69,8 @@ repositories {
 	maven("https://maven.terraformersmc.com/") { name = "TerraformersMC" }
 	maven("https://maven.ladysnake.org/releases") { name = "Ladysnake Libs" }
 	maven("https://maven.wispforest.io/releases") { name = "Wispforest" }
+	maven("https://maven.nucleoid.xyz/releases") { name = "Nucleoid" }
+	maven("https://repo.sleeping.town/") { name = "Sleeping Town" }
 }
 
 dependencies {
@@ -79,6 +81,14 @@ dependencies {
 	modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 
 	modImplementation("com.terraformersmc:modmenu:${property("deps.modmenu")}")
+
+	findProperty("deps.trinkets_updated")?.let {
+		modImplementation("eu.pb4:trinkets:$it")
+	}
+
+	findProperty("deps.trinkets")?.let {
+		modImplementation("dev.emi:trinkets:$it")
+	}
 }
 
 tasks {
